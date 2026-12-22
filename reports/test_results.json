@@ -1,0 +1,87 @@
+{
+  "test_size": 733,
+  "test_spam": 67,
+  "model": {
+    "model": "linear_svm",
+    "representation": "char",
+    "features": false,
+    "params": {
+      "features__char__ngram_range": [
+        2,
+        4
+      ],
+      "model__C": 1,
+      "model__class_weight": null
+    }
+  },
+  "models": {
+    "majority_class": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.09140518417462483,
+      "false_positive_rate": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 67,
+      "tn": 666,
+      "threshold": null,
+      "recall_95ci": [
+        0.0,
+        0.05422802421176257
+      ],
+      "precision_95ci": null
+    },
+    "keyword_rule": {
+      "precision": 0.8723404255319149,
+      "recall": 0.6119402985074627,
+      "f1": 0.7192982456140351,
+      "pr_auc": 0.5902499634999655,
+      "false_positive_rate": 0.009009009009009009,
+      "tp": 41,
+      "fp": 6,
+      "fn": 26,
+      "tn": 660,
+      "threshold": 1,
+      "recall_95ci": [
+        0.4922287051487494,
+        0.7195112894307066
+      ],
+      "precision_95ci": [
+        0.7482578662713097,
+        0.9401547721979753
+      ]
+    },
+    "final_model": {
+      "precision": 1.0,
+      "recall": 0.8955223880597015,
+      "f1": 0.9448818897637795,
+      "pr_auc": 0.9954608285172517,
+      "false_positive_rate": 0.0,
+      "tp": 60,
+      "fp": 0,
+      "fn": 7,
+      "tn": 666,
+      "threshold": -0.1292094080014229,
+      "recall_95ci": [
+        0.7996850237616437,
+        0.9484629570857679
+      ],
+      "precision_95ci": [
+        0.9398260695220669,
+        0.9999999999999999
+      ]
+    }
+  },
+  "spam_recall_by_train_similarity": {
+    "level": 0.6,
+    "with_similar_train_message": {
+      "spam": 12,
+      "caught": 12
+    },
+    "without_similar_train_message": {
+      "spam": 55,
+      "caught": 48
+    }
+  }
+}

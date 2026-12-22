@@ -1,0 +1,349 @@
+{
+  "top_words": {
+    "spam": [
+      {
+        "word": "08000930705",
+        "mean_contribution": 0.6867466296594015,
+        "messages": 7
+      },
+      {
+        "word": "08000839402",
+        "mean_contribution": 0.6314679517441363,
+        "messages": 6
+      },
+      {
+        "word": "£1.50",
+        "mean_contribution": 0.5335340933649043,
+        "messages": 7
+      },
+      {
+        "word": "0800",
+        "mean_contribution": 0.43135580406849183,
+        "messages": 7
+      },
+      {
+        "word": "ringtone",
+        "mean_contribution": 0.4232066726264402,
+        "messages": 13
+      },
+      {
+        "word": "£1000",
+        "mean_contribution": 0.40518850154976466,
+        "messages": 12
+      },
+      {
+        "word": "£5000",
+        "mean_contribution": 0.383814426388046,
+        "messages": 5
+      },
+      {
+        "word": "mobile",
+        "mean_contribution": 0.35499405665401434,
+        "messages": 38
+      },
+      {
+        "word": "mobileupd8",
+        "mean_contribution": 0.3543847227085099,
+        "messages": 7
+      },
+      {
+        "word": "£100",
+        "mean_contribution": 0.35380559188450994,
+        "messages": 11
+      },
+      {
+        "word": "150p",
+        "mean_contribution": 0.34889604338062336,
+        "messages": 8
+      },
+      {
+        "word": "8007",
+        "mean_contribution": 0.34854245756637287,
+        "messages": 6
+      },
+      {
+        "word": "order",
+        "mean_contribution": 0.3318140995258627,
+        "messages": 9
+      },
+      {
+        "word": "service",
+        "mean_contribution": 0.32669659993297173,
+        "messages": 25
+      },
+      {
+        "word": "unsubscribe",
+        "mean_contribution": 0.3251370754406858,
+        "messages": 7
+      }
+    ],
+    "ham": [
+      {
+        "word": "meh...",
+        "mean_contribution": -0.17934792234126704,
+        "messages": 5
+      },
+      {
+        "word": "glad",
+        "mean_contribution": -0.1683030866575325,
+        "messages": 6
+      },
+      {
+        "word": "i'll",
+        "mean_contribution": -0.16694233372334374,
+        "messages": 97
+      },
+      {
+        "word": "something?",
+        "mean_contribution": -0.16656015681399972,
+        "messages": 5
+      },
+      {
+        "word": ":)",
+        "mean_contribution": -0.1532359908251102,
+        "messages": 38
+      },
+      {
+        "word": "ok...",
+        "mean_contribution": -0.150346678158706,
+        "messages": 14
+      },
+      {
+        "word": "i.ll",
+        "mean_contribution": -0.1481027922590817,
+        "messages": 16
+      },
+      {
+        "word": ":-)",
+        "mean_contribution": -0.14695393779097515,
+        "messages": 11
+      },
+      {
+        "word": "anything.",
+        "mean_contribution": -0.14598808147906325,
+        "messages": 6
+      },
+      {
+        "word": "can...",
+        "mean_contribution": -0.14597416345094696,
+        "messages": 6
+      },
+      {
+        "word": "me...",
+        "mean_contribution": -0.14469717148522254,
+        "messages": 8
+      },
+      {
+        "word": "happened",
+        "mean_contribution": -0.14447857363862332,
+        "messages": 7
+      },
+      {
+        "word": "happen",
+        "mean_contribution": -0.14340545384317638,
+        "messages": 13
+      },
+      {
+        "word": "already...",
+        "mean_contribution": -0.14235550589352036,
+        "messages": 5
+      },
+      {
+        "word": "pa.",
+        "mean_contribution": -0.13606698231694575,
+        "messages": 11
+      }
+    ]
+  },
+  "top_ngrams": {
+    "spam": [
+      [
+        " 0",
+        1.4173007646361169
+      ],
+      [
+        "50",
+        1.2659531986338195
+      ],
+      [
+        "00",
+        1.2181639287921386
+      ],
+      [
+        "0 ",
+        0.9582462165788236
+      ],
+      [
+        " 8",
+        0.9545968045767487
+      ],
+      [
+        " £",
+        0.9472666286750415
+      ],
+      [
+        "08",
+        0.9406209801493565
+      ],
+      [
+        "mob",
+        0.9266634982443567
+      ],
+      [
+        "09",
+        0.9122608948997147
+      ],
+      [
+        "80",
+        0.884643349275504
+      ],
+      [
+        " 1",
+        0.8469049990838496
+      ],
+      [
+        "8 ",
+        0.7677407222294464
+      ],
+      [
+        "£1",
+        0.7475551675572355
+      ],
+      [
+        "20",
+        0.7370174954304718
+      ],
+      [
+        "xt",
+        0.7316929472878202
+      ]
+    ],
+    "ham": [
+      [
+        " i",
+        -0.5959648922640709
+      ],
+      [
+        "..",
+        -0.49295463482479196
+      ],
+      [
+        "i ",
+        -0.47990296368780977
+      ],
+      [
+        " me ",
+        -0.4657732709873925
+      ],
+      [
+        " i ",
+        -0.46425347069029965
+      ],
+      [
+        "me ",
+        -0.4592958228618073
+      ],
+      [
+        " m",
+        -0.4553720246173119
+      ],
+      [
+        " my",
+        -0.45409772839189616
+      ],
+      [
+        "my ",
+        -0.45341282102292735
+      ],
+      [
+        " my ",
+        -0.4476884206208801
+      ],
+      [
+        "my",
+        -0.37932897416299366
+      ],
+      [
+        " am ",
+        -0.3535685271261787
+      ],
+      [
+        "that",
+        -0.350442000234175
+      ],
+      [
+        " it",
+        -0.3421887664604967
+      ],
+      [
+        "e ",
+        -0.3386256440581399
+      ]
+    ]
+  },
+  "evasion": {
+    "spam_messages": 67,
+    "original": 60,
+    "trigger_words": {
+      "leetspeak": 59,
+      "spaced_letters": 55,
+      "added_punctuation": 53
+    },
+    "all_words": {
+      "leetspeak": 56,
+      "spaced_letters": 33,
+      "added_punctuation": 27
+    }
+  },
+  "error_counts": {
+    "test": [
+      {
+        "label": "spam",
+        "cause": "advert or service notice without a premium number or price",
+        "count": 5
+      },
+      {
+        "label": "spam",
+        "cause": "cut-off fragment",
+        "count": 1
+      },
+      {
+        "label": "spam",
+        "cause": "written like a personal message",
+        "count": 1
+      }
+    ],
+    "train_oof": [
+      {
+        "label": "ham",
+        "cause": "invitation sent by a free-SMS website",
+        "count": 2
+      },
+      {
+        "label": "ham",
+        "cause": "short message just over the threshold",
+        "count": 1
+      },
+      {
+        "label": "spam",
+        "cause": "advert or service notice without a premium number or price",
+        "count": 10
+      },
+      {
+        "label": "spam",
+        "cause": "cut-off fragment",
+        "count": 2
+      },
+      {
+        "label": "spam",
+        "cause": "label looks doubtful (joke, comment or complaint)",
+        "count": 8
+      },
+      {
+        "label": "spam",
+        "cause": "written like a personal message",
+        "count": 8
+      }
+    ]
+  }
+}

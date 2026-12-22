@@ -1,0 +1,328 @@
+{
+  "baselines": {
+    "majority_class": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.0927694406548431,
+      "false_positive_rate": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 68,
+      "tn": 665,
+      "threshold": null
+    },
+    "keyword_rule": {
+      "precision": 0.9090909090909091,
+      "recall": 0.5882352941176471,
+      "f1": 0.7142857142857143,
+      "pr_auc": 0.5916751172749888,
+      "false_positive_rate": 0.006015037593984963,
+      "tp": 40,
+      "fp": 4,
+      "fn": 28,
+      "tn": 661,
+      "threshold": 1
+    }
+  },
+  "finalists": [
+    {
+      "model": "naive_bayes",
+      "representation": "char",
+      "features": false,
+      "ap_mean": 0.9688754289976227,
+      "ap_std": 0.012834234169843202,
+      "recall_at_p98_mean": 0.8948796722990272,
+      "recall_at_p98_std": 0.02952596023175391,
+      "params": {
+        "features__char__ngram_range": [
+          2,
+          4
+        ],
+        "model__alpha": 0.05
+      },
+      "precision": 1.0,
+      "recall": 0.8823529411764706,
+      "f1": 0.9375,
+      "pr_auc": 0.9458436025056557,
+      "false_positive_rate": 0.0,
+      "tp": 60,
+      "fp": 0,
+      "fn": 8,
+      "tn": 665,
+      "threshold": 0.9233022807604965,
+      "out_of_fold": {
+        "at_validation_threshold": {
+          "precision": 0.9819494584837545,
+          "recall": 0.8662420382165605,
+          "f1": 0.9204737732656514,
+          "pr_auc": 0.968199274312106,
+          "false_positive_rate": 0.0016108247422680412,
+          "tp": 272,
+          "fp": 5,
+          "fn": 42,
+          "tn": 3099,
+          "threshold": 0.9233022807604965
+        },
+        "at_own_threshold": {
+          "precision": 0.982078853046595,
+          "recall": 0.8726114649681529,
+          "f1": 0.924114671163575,
+          "pr_auc": 0.968199274312106,
+          "false_positive_rate": 0.0016108247422680412,
+          "tp": 274,
+          "fp": 5,
+          "fn": 40,
+          "tn": 3099,
+          "threshold": 0.9001273836320617
+        }
+      }
+    },
+    {
+      "model": "logistic_regression",
+      "representation": "char",
+      "features": false,
+      "ap_mean": 0.975899901138883,
+      "ap_std": 0.012439875636873893,
+      "recall_at_p98_mean": 0.9299027137736815,
+      "recall_at_p98_std": 0.012899161414185711,
+      "params": {
+        "features__char__ngram_range": [
+          2,
+          4
+        ],
+        "model__alpha": 0.03333333333333333,
+        "model__class_weight": null
+      },
+      "precision": 1.0,
+      "recall": 0.8823529411764706,
+      "f1": 0.9375,
+      "pr_auc": 0.9524685940490928,
+      "false_positive_rate": 0.0,
+      "tp": 60,
+      "fp": 0,
+      "fn": 8,
+      "tn": 665,
+      "threshold": 0.4384097848365677,
+      "out_of_fold": {
+        "at_validation_threshold": {
+          "precision": 0.9891696750902527,
+          "recall": 0.8726114649681529,
+          "f1": 0.9272419627749577,
+          "pr_auc": 0.9750770664326732,
+          "false_positive_rate": 0.0009664948453608248,
+          "tp": 274,
+          "fp": 3,
+          "fn": 40,
+          "tn": 3101,
+          "threshold": 0.4384097848365677
+        },
+        "at_own_threshold": {
+          "precision": 0.9832214765100671,
+          "recall": 0.9331210191082803,
+          "f1": 0.9575163398692811,
+          "pr_auc": 0.9750770664326732,
+          "false_positive_rate": 0.0016108247422680412,
+          "tp": 293,
+          "fp": 5,
+          "fn": 21,
+          "tn": 3099,
+          "threshold": 0.21641684606113054
+        }
+      }
+    },
+    {
+      "model": "linear_svm",
+      "representation": "char",
+      "features": false,
+      "ap_mean": 0.9780115925209181,
+      "ap_std": 0.011620568123321507,
+      "recall_at_p98_mean": 0.9267281105990783,
+      "recall_at_p98_std": 0.02161263574434601,
+      "params": {
+        "features__char__ngram_range": [
+          2,
+          4
+        ],
+        "model__C": 1,
+        "model__class_weight": null
+      },
+      "precision": 0.9841269841269841,
+      "recall": 0.9117647058823529,
+      "f1": 0.9465648854961832,
+      "pr_auc": 0.9548338173952817,
+      "false_positive_rate": 0.0015037593984962407,
+      "tp": 62,
+      "fp": 1,
+      "fn": 6,
+      "tn": 664,
+      "threshold": -0.1292094080014229,
+      "out_of_fold": {
+        "at_validation_threshold": {
+          "precision": 0.9896193771626297,
+          "recall": 0.910828025477707,
+          "f1": 0.9485903814262023,
+          "pr_auc": 0.9767782816115809,
+          "false_positive_rate": 0.0009664948453608248,
+          "tp": 286,
+          "fp": 3,
+          "fn": 28,
+          "tn": 3101,
+          "threshold": -0.1292094080014229
+        },
+        "at_own_threshold": {
+          "precision": 0.9865319865319865,
+          "recall": 0.9331210191082803,
+          "f1": 0.9590834697217676,
+          "pr_auc": 0.9767782816115809,
+          "false_positive_rate": 0.001288659793814433,
+          "tp": 293,
+          "fp": 4,
+          "fn": 21,
+          "tn": 3100,
+          "threshold": -0.23581516395171226
+        }
+      }
+    }
+  ],
+  "rule_choice": {
+    "model": "naive_bayes",
+    "representation": "char",
+    "features": false,
+    "ap_mean": 0.9688754289976227,
+    "ap_std": 0.012834234169843202,
+    "recall_at_p98_mean": 0.8948796722990272,
+    "recall_at_p98_std": 0.02952596023175391,
+    "params": {
+      "features__char__ngram_range": [
+        2,
+        4
+      ],
+      "model__alpha": 0.05
+    },
+    "precision": 1.0,
+    "recall": 0.8823529411764706,
+    "f1": 0.9375,
+    "pr_auc": 0.9458436025056557,
+    "false_positive_rate": 0.0,
+    "tp": 60,
+    "fp": 0,
+    "fn": 8,
+    "tn": 665,
+    "threshold": 0.9233022807604965,
+    "out_of_fold": {
+      "at_validation_threshold": {
+        "precision": 0.9819494584837545,
+        "recall": 0.8662420382165605,
+        "f1": 0.9204737732656514,
+        "pr_auc": 0.968199274312106,
+        "false_positive_rate": 0.0016108247422680412,
+        "tp": 272,
+        "fp": 5,
+        "fn": 42,
+        "tn": 3099,
+        "threshold": 0.9233022807604965
+      },
+      "at_own_threshold": {
+        "precision": 0.982078853046595,
+        "recall": 0.8726114649681529,
+        "f1": 0.924114671163575,
+        "pr_auc": 0.968199274312106,
+        "false_positive_rate": 0.0016108247422680412,
+        "tp": 274,
+        "fp": 5,
+        "fn": 40,
+        "tn": 3099,
+        "threshold": 0.9001273836320617
+      }
+    }
+  },
+  "chosen": {
+    "model": "linear_svm",
+    "representation": "char",
+    "features": false,
+    "ap_mean": 0.9780115925209181,
+    "ap_std": 0.011620568123321507,
+    "recall_at_p98_mean": 0.9267281105990783,
+    "recall_at_p98_std": 0.02161263574434601,
+    "params": {
+      "features__char__ngram_range": [
+        2,
+        4
+      ],
+      "model__C": 1,
+      "model__class_weight": null
+    },
+    "precision": 0.9841269841269841,
+    "recall": 0.9117647058823529,
+    "f1": 0.9465648854961832,
+    "pr_auc": 0.9548338173952817,
+    "false_positive_rate": 0.0015037593984962407,
+    "tp": 62,
+    "fp": 1,
+    "fn": 6,
+    "tn": 664,
+    "threshold": -0.1292094080014229,
+    "out_of_fold": {
+      "at_validation_threshold": {
+        "precision": 0.9896193771626297,
+        "recall": 0.910828025477707,
+        "f1": 0.9485903814262023,
+        "pr_auc": 0.9767782816115809,
+        "false_positive_rate": 0.0009664948453608248,
+        "tp": 286,
+        "fp": 3,
+        "fn": 28,
+        "tn": 3101,
+        "threshold": -0.1292094080014229
+      },
+      "at_own_threshold": {
+        "precision": 0.9865319865319865,
+        "recall": 0.9331210191082803,
+        "f1": 0.9590834697217676,
+        "pr_auc": 0.9767782816115809,
+        "false_positive_rate": 0.001288659793814433,
+        "tp": 293,
+        "fp": 4,
+        "fn": 21,
+        "tn": 3100,
+        "threshold": -0.23581516395171226
+      }
+    }
+  },
+  "override_reason": "Highest validation recall at precision >= 0.98. The rule's 2-message slack was too wide: on out-of-fold training scores at the validation thresholds, Naive Bayes caught fewer spam than the linear SVM. Decided before testing.",
+  "feature_ablation": {
+    "none": {
+      "ap_mean": 0.9780115925209181,
+      "ap_std": 0.011620568123321507
+    },
+    "length": {
+      "ap_mean": 0.9785285223857251,
+      "ap_std": 0.01182432222669351
+    },
+    "digits": {
+      "ap_mean": 0.9708035582339045,
+      "ap_std": 0.01465672502847631
+    },
+    "url": {
+      "ap_mean": 0.9757177185885547,
+      "ap_std": 0.011434380075375783
+    },
+    "phone": {
+      "ap_mean": 0.9761265520845411,
+      "ap_std": 0.013353768190539777
+    },
+    "currency": {
+      "ap_mean": 0.9764109608354532,
+      "ap_std": 0.011454323000465498
+    },
+    "capital_ratio": {
+      "ap_mean": 0.9778329354737509,
+      "ap_std": 0.011376975119786718
+    },
+    "all": {
+      "ap_mean": 0.9728680697051937,
+      "ap_std": 0.015883396000264796
+    }
+  }
+}
