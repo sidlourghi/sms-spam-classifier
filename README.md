@@ -8,6 +8,12 @@ A local app checks one message or a whole file. The project was first built and
 tested for English; most of this page describes that model. The later models, and
 why their scores need care, are under [French, Arabic and Darija](#french-arabic-and-darija).
 
+| One message, with the reasons and a vote | A whole file, in three languages |
+|---|---|
+| ![The app marks a message as spam and lists the words that mattered](docs/app_message.png) | ![The app reviews a file of eight messages, with one marked unsure](docs/app_file.png) |
+
+The messages in these screenshots are invented.
+
 ## Problem
 
 Blocking a real message is worse than letting a spam message through. The target is
@@ -410,4 +416,11 @@ tests/         pytest tests (they need no downloaded data)
 notebooks/     exploration only (also draws the class balance and length charts)
 models/        saved models (created by train and router)
 reports/       results and figures; fr/ and ar/ hold those of the later models
+docs/          screenshots of the app
 ```
+
+## Licence
+
+The code is under the [MIT licence](LICENSE). It does not cover the datasets or the messages
+quoted from them in `reports/` and the notebook: those are CC BY 4.0, by the authors
+credited in [DATA.md](DATA.md).
