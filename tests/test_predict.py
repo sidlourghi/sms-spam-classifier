@@ -1,7 +1,10 @@
+import numpy as np
 import pytest
+from conftest import HAM, SPAM
 
 from smsspam.explain import word_contributions
-from smsspam.predict import load_model, predict
+from smsspam.model import load_model, predict
+from smsspam.pipelines import build_pipeline
 
 
 def test_labels_spam_and_ham_with_a_score_against_the_threshold(artifact):
@@ -32,3 +35,14 @@ def test_missing_model_names_the_command_to_run(tmp_path):
 def test_saved_model_predicts_the_same_after_loading(model_path, artifact):
     loaded = load_model(model_path)
     assert predict(loaded, "win a prize").score == predict(artifact, "win a prize").score
+
+
+@pytest.mark.parametrize("name", ["naive_bayes", "logistic_regression"])
+def test_words_add_up_to_the_log_odds_of_probability_models(name):
+    pipeline = build_pipeline("char", (), name).fit((SPAM + HAM) * 3, [1, 1, 0, 0] * 3)
+    text = "free prize at lunch"
+    total = sum(value for _, value in word_contributions(pipeline, text))
+    others = sum(value for _, value in word_contributions(pipeline, "home now"))
+    log_odds = [np.log(p / (1 - p)) for p in pipeline.predict_proba([text, "home now"])[:, 1]]
+    # The intercept is the same for both messages, so it cancels out.
+    assert total - others == pytest.approx(log_odds[0] - log_odds[1])

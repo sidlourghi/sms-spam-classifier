@@ -1,30 +1,23 @@
 """Score the frozen model on the test split. Nothing is chosen or tuned here.
 
-Usage: python -m smsspam.evaluate
+Usage: python -m smsspam.evaluate [--language en|ar|fr|darija]
 """
 
 import json
 import math
+from collections.abc import Sequence
 from pathlib import Path
 
-import matplotlib
-
-matplotlib.use("Agg")
-import matplotlib.pyplot as plt
 import numpy as np
-import pandas as pd
-from sklearn.dummy import DummyClassifier
 
-from smsspam import config
-from smsspam.baselines import KeywordRule
-from smsspam.clean import dedup_key
-from smsspam.dedup import vectorise
-from smsspam.load import load_split
+from smsspam.charts import plot_confusion
+from smsspam.dedup import best_similarity
+from smsspam.languages import ENGLISH, Language, language_from_command_line
+from smsspam.load import Messages, load_split, write_csv, write_json
 from smsspam.metrics import evaluate
+from smsspam.model import load_model
 from smsspam.pipelines import spam_scores
-from smsspam.predict import load_model
-
-NEIGHBOUR_LEVEL = 0.6
+from smsspam.train import baseline_results
 
 
 def wilson_interval(successes: int, total: int, z: float = 1.96) -> tuple[float, float]:
@@ -47,71 +40,60 @@ def with_intervals(result: dict) -> dict:
     }
 
 
-def has_train_neighbour(train: pd.DataFrame, test: pd.DataFrame) -> np.ndarray:
-    keys = [dedup_key(text) for text in [*train["text"], *test["text"]]]
-    vectors = vectorise(keys)
-    similarity = vectors[len(train):] @ vectors[: len(train)].T
-    return similarity.max(axis=1).toarray().ravel() >= NEIGHBOUR_LEVEL
+def recall_by_similarity(
+    train: Messages, test: Messages, flagged: np.ndarray, language: Language
+) -> dict:
+    """Spam caught among test messages with and without a similar training message."""
+    level = min(language.residual_levels)
+    similar = best_similarity(test.texts, train.texts, language.key) >= level
+    spam = test.labels == 1
+    groups = {"with_similar_train_message": similar, "without_similar_train_message": ~similar}
+    counts = {
+        name: {"spam": int((mask & spam).sum()), "caught": int((mask & spam & flagged).sum())}
+        for name, mask in groups.items()
+    }
+    return {"level": level, **counts}
 
 
-def plot_confusion(result: dict, path: Path) -> None:
-    counts = np.array([[result["tn"], result["fp"]], [result["fn"], result["tp"]]])
-    shares = counts / counts.sum(axis=1, keepdims=True)
-    figure, axis = plt.subplots(figsize=(4.5, 4))
-    axis.imshow(shares, cmap="Blues", vmin=0, vmax=1)
-    for (row, column), count in np.ndenumerate(counts):
-        axis.text(column, row, f"{count:,}\n{shares[row, column]:.1%}", ha="center", va="center",
-                  color="white" if shares[row, column] > 0.5 else "#191919")
-    axis.set_xticks([0, 1], ["ham", "spam"])
-    axis.set_yticks([0, 1], ["ham", "spam"])
-    axis.set(xlabel="predicted", ylabel="actual", title="Test confusion matrix")
-    figure.tight_layout()
-    figure.savefig(path, dpi=150)
-    plt.close(figure)
-
-
-def run(processed_dir: Path, reports_dir: Path, model_path: Path) -> dict:
-    model = load_model(model_path)
-    train = load_split(processed_dir / "train.csv")
-    test = load_split(processed_dir / "test.csv")
-    texts, labels = test["text"].tolist(), (test["label"] == "spam").astype(int).to_numpy()
-
-    scores = spam_scores(model["pipeline"], texts)
-    majority = DummyClassifier(strategy="most_frequent").fit(train["text"], train["label"] == "spam")
-    rule = KeywordRule()
+def build_report(
+    train: Messages, test: Messages, scores: np.ndarray, model: dict, language: Language
+) -> dict:
     results = {
-        "majority_class": evaluate(labels, majority.predict_proba(texts)[:, 1], None),
-        "keyword_rule": evaluate(labels, rule.decision_function(texts), rule.threshold),
-        "final_model": evaluate(labels, scores, model["threshold"]),
+        **baseline_results(train, test, language),
+        "final_model": evaluate(test.labels, scores, model["threshold"]),
     }
     flagged = scores >= model["threshold"]
-    similar = has_train_neighbour(train, test)
-    subgroups = {
-        name: {"spam": int((mask & (labels == 1)).sum()),
-               "caught": int((mask & (labels == 1) & flagged).sum())}
-        for name, mask in (("with_similar_train_message", similar),
-                           ("without_similar_train_message", ~similar))
-    }
-    report = {
-        "test_size": len(test),
-        "test_spam": int(labels.sum()),
+    return {
+        "test_size": len(test.texts),
+        "test_spam": int(test.labels.sum()),
         "model": model["config"],
         "models": {name: with_intervals(result) for name, result in results.items()},
-        "spam_recall_by_train_similarity": {"level": NEIGHBOUR_LEVEL, **subgroups},
+        "spam_recall_by_train_similarity": recall_by_similarity(train, test, flagged, language),
     }
 
-    (reports_dir / "figures").mkdir(parents=True, exist_ok=True)
-    (reports_dir / "test_results.json").write_text(
-        json.dumps(report, indent=2) + "\n", encoding="utf-8"
-    )
-    errors = test.assign(score=scores.round(4))[flagged != (labels == 1)]
-    errors.to_csv(reports_dir / "errors_test.csv", index=False, encoding="utf-8")
-    plot_confusion(results["final_model"], reports_dir / "figures" / "test_confusion.png")
+
+def run(
+    processed_dir: Path, reports_dir: Path, model_path: Path, language: Language = ENGLISH
+) -> dict:
+    model = load_model(model_path)
+    train = Messages.from_frame(load_split(processed_dir / "train.csv"))
+    test_frame = load_split(processed_dir / "test.csv")
+    test = Messages.from_frame(test_frame)
+    scores = spam_scores(model["pipeline"], test.texts)
+    report = build_report(train, test, scores, model, language)
+
+    wrong = (scores >= model["threshold"]) != (test.labels == 1)
+    errors = test_frame.assign(score=scores.round(4))[wrong]
+    write_csv(errors, reports_dir / "errors_test.csv")
+    write_json(report, reports_dir / "test_results.json")
+    figure = reports_dir / "figures" / "test_confusion.png"
+    plot_confusion(report["models"]["final_model"], figure)
     return report
 
 
-def main() -> None:
-    report = run(config.PROCESSED_DIR, config.REPORTS_DIR, config.MODEL_PATH)
+def main(arguments: Sequence[str] | None = None) -> None:
+    language = language_from_command_line("Test the model of one language.", arguments)
+    report = run(language.processed_dir, language.reports_dir, language.model_path, language)
     print(json.dumps(report, indent=2))
 
 

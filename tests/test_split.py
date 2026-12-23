@@ -10,7 +10,11 @@ def sample() -> pd.DataFrame:
 
 def test_split_sizes_and_class_ratios():
     splits = split_data(sample(), seed=42)
-    assert {name: len(part) for name, part in splits.items()} == {"train": 140, "val": 30, "test": 30}
+    assert {name: len(part) for name, part in splits.items()} == {
+        "train": 140,
+        "val": 30,
+        "test": 30,
+    }
     for part in splits.values():
         assert (part["label"] == "spam").mean() == 0.2
 

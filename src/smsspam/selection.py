@@ -20,13 +20,14 @@ def pick_cv_config(rows: list[dict]) -> dict:
     return min((r for r in rows if r["ap_mean"] >= best - CV_AP_SLACK), key=complexity)
 
 
-def pick_final(rows: list[dict]) -> dict:
+def pick_final(rows: list[dict], message_slack: int = MESSAGE_SLACK) -> dict:
     """Simplest finalist close to the best on validation recall and PR-AUC."""
     best_tp = max(row["tp"] for row in rows)
     best_auc = max(row["pr_auc"] for row in rows)
     close = [
-        row for row in rows
-        if row["tp"] >= best_tp - MESSAGE_SLACK and row["pr_auc"] >= best_auc - PR_AUC_SLACK
+        row
+        for row in rows
+        if row["tp"] >= best_tp - message_slack and row["pr_auc"] >= best_auc - PR_AUC_SLACK
     ]
     # If no finalist is close on both, fall back to the best recall.
     return min(close, key=complexity) if close else max(rows, key=lambda r: (r["tp"], r["pr_auc"]))

@@ -1,0 +1,114 @@
+{
+  "raw": {
+    "total": 7372,
+    "ham": 6220,
+    "spam": 1152
+  },
+  "raw_length_characters": {
+    "ham": {
+      "min": 0.0,
+      "median": 46.0,
+      "mean": 70.7,
+      "max": 1326.0
+    },
+    "spam": {
+      "min": 19.0,
+      "median": 123.0,
+      "mean": 138.4,
+      "max": 832.0
+    }
+  },
+  "encoding": {
+    "html_entity": {
+      "ham": 0,
+      "spam": 0
+    },
+    "mojibake": {
+      "ham": 0,
+      "spam": 0
+    },
+    "replacement_character": {
+      "ham": 0,
+      "spam": 0
+    },
+    "control_character": {
+      "ham": 0,
+      "spam": 0
+    },
+    "non_ascii": {
+      "ham": 2774,
+      "spam": 909
+    },
+    "empty_after_cleaning": {
+      "ham": 8,
+      "spam": 0
+    }
+  },
+  "near_duplicate_threshold": 0.65,
+  "removed": {
+    "exact": {
+      "ham": 70,
+      "spam": 250
+    },
+    "normalised": {
+      "ham": 92,
+      "spam": 163
+    },
+    "fuzzy": {
+      "ham": 213,
+      "spam": 243
+    }
+  },
+  "removed_total": 1031,
+  "label_conflicts": 0,
+  "after_dedup": {
+    "total": 6298,
+    "ham": 5804,
+    "spam": 494
+  },
+  "splits": {
+    "train": {
+      "total": 4408,
+      "ham": 4062,
+      "spam": 346
+    },
+    "val": {
+      "total": 945,
+      "ham": 871,
+      "spam": 74
+    },
+    "test": {
+      "total": 945,
+      "ham": 871,
+      "spam": 74
+    }
+  },
+  "seed": 42,
+  "max_cross_split_similarity": 0.6494422845017703,
+  "train_neighbours_of_held_out": {
+    "0.5": {
+      "val": {
+        "ham": 103,
+        "spam": 19
+      },
+      "test": {
+        "ham": 91,
+        "spam": 21
+      }
+    },
+    "0.6": {
+      "val": {
+        "ham": 30,
+        "spam": 5
+      },
+      "test": {
+        "ham": 20,
+        "spam": 7
+      }
+    }
+  },
+  "removed_without_words": {
+    "ham": 41,
+    "spam": 2
+  }
+}

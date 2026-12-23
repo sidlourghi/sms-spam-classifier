@@ -1,5 +1,7 @@
 # Model card: SMS spam classifier
 
+The first part describes the English model. The French and Arabic models are at the end.
+
 ## Model
 
 - Linear SVM on TF-IDF of character 2-4-grams (within words), C = 1, no class weights.
@@ -11,7 +13,7 @@
 A learning and portfolio project that shows careful evaluation of a text
 classifier. **Not** meant to filter anyone's real messages.
 
-Out of scope: languages other than English, Algerian or other code-switched SMS,
+Out of scope: Algerian or other code-switched SMS (Darija is an untested option),
 email, chat apps, and any decision that blocks a message without a way to recover it.
 
 ## Data
@@ -45,3 +47,24 @@ Overrides a pre-set simplicity rule that picked Naive Bayes; see the README.
 The corpus contains real messages from volunteers and public sources. The app runs
 locally and does not store the text you paste. A false positive can hide an
 important message, so filtered messages should always remain recoverable.
+
+## French and Arabic models
+
+| | French | Arabic |
+|---|---|---|
+| Model | Logistic regression, alpha = 0.1 | Linear SVM, C = 3 |
+| Input | Unaccented words, character 2-4-grams | Normalised Arabic words, character 3-5-grams |
+| Spam if the score is at least | 0.309 (probability scale, not calibrated) | -0.287 (margin) |
+| Training messages (spam) | 4,408 (346) | 18,610 (1,626) |
+| Test precision | 0.958 (95% CI 0.89-0.99) | 0.986 (95% CI 0.97-0.99) |
+| Test recall | 0.932 (95% CI 0.85-0.97) | 0.994 (95% CI 0.98-1.00) |
+
+- **Main weakness:** the training ham has almost no genuine bank, delivery or code
+  messages. The French model marked 8 of 10 invented genuine notices as spam, and the
+  Arabic model 1 of 10, plus 3 of the 5 real ones in its training data. The test
+  scores do not show this, because the test data has the same gap.
+- French precision on the test set is below the 0.98 target.
+- French spam here means reported scams, hardly any ordinary advertising.
+- The Arabic data is Egyptian. Neither model was tested on Algerian messages.
+- **Darija:** no model and no measurement. The app falls back to the Arabic or French
+  model and says so.

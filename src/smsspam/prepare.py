@@ -1,23 +1,20 @@
 """Check, deduplicate and split the raw data.
 
-Usage: python -m smsspam.prepare
+Usage: python -m smsspam.prepare [--language en|ar|fr|darija]
 """
 
 import json
+import sys
+from collections.abc import Callable, Sequence
+from pathlib import Path
 
 import pandas as pd
 
 from smsspam.clean import clean_text, dedup_key
-from smsspam.config import (
-    NEAR_DUPLICATE_THRESHOLD,
-    PROCESSED_DIR,
-    RAW_FILE,
-    REPORTS_DIR,
-    RESIDUAL_LEVELS,
-    SEED,
-)
-from smsspam.dedup import deduplicate, vectorise
-from smsspam.load import load_messages, load_split
+from smsspam.config import SEED
+from smsspam.dedup import best_similarity, closest, deduplicate, vectorise
+from smsspam.languages import Language, language_from_command_line
+from smsspam.load import load_split, write_csv, write_json
 from smsspam.split import split_data
 
 ENCODING_PATTERNS = {
@@ -62,33 +59,33 @@ def label_conflicts(data: pd.DataFrame, removed: pd.DataFrame) -> int:
     return int((labels[removed["id"]].to_numpy() != labels[removed["kept_id"]].to_numpy()).sum())
 
 
-def max_cross_split_similarity(splits: dict[str, pd.DataFrame]) -> float:
+def max_cross_split_similarity(
+    splits: dict[str, pd.DataFrame], key: Callable[[str], str] = dedup_key
+) -> float:
     """Highest similarity between any two messages from different splits."""
-    keys = [dedup_key(text) for part in splits.values() for text in part["text"]]
+    keys = [key(text) for part in splits.values() for text in part["text"]]
     names = pd.Series([name for name, part in splits.items() for _ in range(len(part))])
     vectors = vectorise(keys)
     highest = 0.0
     for name in splits:
         inside = (names == name).to_numpy()
-        highest = max(highest, float((vectors[inside] @ vectors[~inside].T).max()))
+        highest = max(highest, float(closest(vectors[inside], vectors[~inside]).max()))
     return highest
 
 
-def train_neighbour_counts(splits: dict[str, pd.DataFrame], level: float) -> dict:
+def train_neighbour_counts(
+    splits: dict[str, pd.DataFrame], level: float, key: Callable[[str], str] = dedup_key
+) -> dict:
     """Held-out messages that still have a training message at least this similar."""
-    train = [dedup_key(text) for text in splits["train"]["text"]]
-    counts = {}
-    for name in ("val", "test"):
-        part = splits[name]
-        vectors = vectorise(train + [dedup_key(text) for text in part["text"]])
-        best = (vectors[len(train):] @ vectors[: len(train)].T).max(axis=1).toarray().ravel()
-        counts[name] = class_counts(part[best >= level])
-    return counts
+    train = splits["train"]["text"]
+    return {
+        name: class_counts(splits[name][best_similarity(splits[name]["text"], train, key) >= level])
+        for name in ("val", "test")
+    }
 
 
-def save_split(part: pd.DataFrame, name: str) -> None:
-    path = PROCESSED_DIR / f"{name}.csv"
-    part.to_csv(path, index=False, encoding="utf-8")
+def save_split(part: pd.DataFrame, path: Path) -> None:
+    write_csv(part, path)
     if load_split(path)["text"].tolist() != part["text"].tolist():
         raise ValueError(f"{path.name} did not survive the CSV round trip")
 
@@ -98,14 +95,26 @@ def check_no_leakage(similarity: float, threshold: float) -> None:
         raise ValueError(f"Split leakage: messages with similarity {similarity} across splits")
 
 
-def build_report(data, kept, removed, splits) -> dict:
-    similarity = max_cross_split_similarity(splits)
-    check_no_leakage(similarity, NEAR_DUPLICATE_THRESHOLD)
+def split_off_wordless(data: pd.DataFrame, language: Language) -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Separate messages in which cleaning leaves nothing for the model to read."""
+    has_words = pd.Series([bool(text) for text in language.clean(data["text"])], index=data.index)
+    return data[has_words], data[~has_words]
+
+
+def build_report(
+    language: Language,
+    data: pd.DataFrame,
+    kept: pd.DataFrame,
+    removed: pd.DataFrame,
+    splits: dict[str, pd.DataFrame],
+) -> dict:
+    similarity = max_cross_split_similarity(splits, language.key)
+    check_no_leakage(similarity, language.near_duplicate_threshold)
     return {
         "raw": {"total": len(data), **class_counts(data)},
         "raw_length_characters": length_summary(data),
         "encoding": encoding_checks(data),
-        "near_duplicate_threshold": NEAR_DUPLICATE_THRESHOLD,
+        "near_duplicate_threshold": language.near_duplicate_threshold,
         "removed": removal_counts(data, removed),
         "removed_total": len(removed),
         "label_conflicts": label_conflicts(data, removed),
@@ -114,23 +123,34 @@ def build_report(data, kept, removed, splits) -> dict:
         "seed": SEED,
         "max_cross_split_similarity": similarity,
         "train_neighbours_of_held_out": {
-            str(level): train_neighbour_counts(splits, level) for level in RESIDUAL_LEVELS
+            str(level): train_neighbour_counts(splits, level, language.key)
+            for level in language.residual_levels
         },
     }
 
 
-def main() -> None:
-    data = load_messages(RAW_FILE)
-    kept, removed = deduplicate(data, NEAR_DUPLICATE_THRESHOLD)
+def run(language: Language, raw_dir: Path, processed_dir: Path, reports_dir: Path) -> dict:
+    data = language.load(raw_dir)
+    usable, wordless = split_off_wordless(data, language)
+    kept, removed = deduplicate(usable, language.near_duplicate_threshold, language.key)
     splits = split_data(kept, SEED)
-    report = json.dumps(build_report(data, kept, removed, splits), indent=2)
-    PROCESSED_DIR.mkdir(parents=True, exist_ok=True)
-    REPORTS_DIR.mkdir(parents=True, exist_ok=True)
+    report = build_report(language, data, kept, removed, splits)
+    if len(wordless):
+        report["removed_without_words"] = class_counts(wordless)
     for name, part in splits.items():
-        save_split(part, name)
-    removed.to_csv(PROCESSED_DIR / "removed_duplicates.csv", index=False, encoding="utf-8")
-    (REPORTS_DIR / "data_report.json").write_text(report + "\n", encoding="utf-8")
-    print(report)
+        save_split(part, processed_dir / f"{name}.csv")
+    write_csv(removed, processed_dir / "removed_duplicates.csv")
+    write_json(report, reports_dir / "data_report.json")
+    return report
+
+
+def main(arguments: Sequence[str] | None = None) -> None:
+    language = language_from_command_line("Prepare the data of one language.", arguments)
+    try:
+        report = run(language, language.raw_dir, language.processed_dir, language.reports_dir)
+    except (FileNotFoundError, ValueError) as error:
+        sys.exit(str(error))
+    print(json.dumps(report, indent=2))
 
 
 if __name__ == "__main__":

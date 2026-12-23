@@ -1,0 +1,87 @@
+{
+  "test_size": 945,
+  "test_spam": 74,
+  "model": {
+    "model": "logistic_regression",
+    "representation": "char",
+    "features": false,
+    "params": {
+      "features__char__ngram_range": [
+        2,
+        4
+      ],
+      "model__alpha": 0.1,
+      "model__class_weight": null
+    }
+  },
+  "models": {
+    "majority_class": {
+      "precision": null,
+      "recall": 0.0,
+      "f1": 0.0,
+      "pr_auc": 0.07830687830687831,
+      "false_positive_rate": 0.0,
+      "tp": 0,
+      "fp": 0,
+      "fn": 74,
+      "tn": 871,
+      "threshold": null,
+      "recall_95ci": [
+        0.0,
+        0.049351503566216516
+      ],
+      "precision_95ci": null
+    },
+    "digit_or_link_rule": {
+      "precision": 0.25806451612903225,
+      "recall": 0.7567567567567568,
+      "f1": 0.3848797250859107,
+      "pr_auc": 0.21433968530742722,
+      "false_positive_rate": 0.18484500574052812,
+      "tp": 56,
+      "fp": 161,
+      "fn": 18,
+      "tn": 710,
+      "threshold": 1,
+      "recall_95ci": [
+        0.6479345618473262,
+        0.8402362876727247
+      ],
+      "precision_95ci": [
+        0.2044082384502695,
+        0.3201378615598735
+      ]
+    },
+    "final_model": {
+      "precision": 0.9583333333333334,
+      "recall": 0.9324324324324325,
+      "f1": 0.9452054794520548,
+      "pr_auc": 0.972268317162523,
+      "false_positive_rate": 0.003444316877152698,
+      "tp": 69,
+      "fp": 3,
+      "fn": 5,
+      "tn": 868,
+      "threshold": 0.30912895612711244,
+      "recall_95ci": [
+        0.8513861389507532,
+        0.9707963444514379
+      ],
+      "precision_95ci": [
+        0.8845053539454768,
+        0.98572945122741
+      ]
+    }
+  },
+  "spam_recall_by_train_similarity": {
+    "level": 0.5,
+    "with_similar_train_message": {
+      "spam": 21,
+      "caught": 21
+    },
+    "without_similar_train_message": {
+      "spam": 53,
+      "caught": 48
+    }
+  }
+}

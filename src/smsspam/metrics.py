@@ -1,12 +1,15 @@
 """Metrics with spam as the positive class (1)."""
 
 import numpy as np
+from numpy.typing import ArrayLike
 from sklearn.metrics import average_precision_score
 
 from smsspam.config import MIN_PRECISION
 
 
-def choose_threshold(labels, scores, min_precision: float = MIN_PRECISION) -> float | None:
+def choose_threshold(
+    labels: ArrayLike, scores: ArrayLike, min_precision: float = MIN_PRECISION
+) -> float | None:
     """Threshold with the highest recall among those meeting the precision limit.
 
     A message is spam if score >= threshold. The value returned lies halfway to
@@ -24,7 +27,7 @@ def choose_threshold(labels, scores, min_precision: float = MIN_PRECISION) -> fl
     return best
 
 
-def evaluate(labels, scores, threshold: float | None) -> dict:
+def evaluate(labels: ArrayLike, scores: ArrayLike, threshold: float | None) -> dict:
     """A threshold of None means that nothing is flagged as spam."""
     labels, scores = np.asarray(labels), np.asarray(scores)
     flagged = np.zeros(len(labels), bool) if threshold is None else scores >= threshold
@@ -37,10 +40,13 @@ def evaluate(labels, scores, threshold: float | None) -> dict:
         "f1": 2 * tp / (2 * tp + fp + fn),
         "pr_auc": float(average_precision_score(labels, scores)),
         "false_positive_rate": fp / (fp + tn),
-        "tp": tp, "fp": fp, "fn": fn, "tn": tn,
+        "tp": tp,
+        "fp": fp,
+        "fn": fn,
+        "tn": tn,
         "threshold": threshold,
     }
 
 
-def recall_at_min_precision(labels, scores) -> float:
+def recall_at_min_precision(labels: ArrayLike, scores: ArrayLike) -> float:
     return evaluate(labels, scores, choose_threshold(labels, scores))["recall"]

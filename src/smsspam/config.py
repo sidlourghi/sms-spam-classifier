@@ -7,6 +7,10 @@ RAW_DIR = ROOT / "data" / "raw"
 PROCESSED_DIR = ROOT / "data" / "processed"
 REPORTS_DIR = ROOT / "reports"
 MODELS_DIR = ROOT / "models"
+# Messages labelled by the user in the app. Git ignores everything in data/.
+LABELLED_FILE = ROOT / "data" / "own" / "labelled.csv"
+# Copies of the models that also learnt from those labels.
+PERSONAL_DIR = ROOT / "data" / "own" / "models"
 RAW_FILE = RAW_DIR / "SMSSpamCollection"
 
 SEED = 42

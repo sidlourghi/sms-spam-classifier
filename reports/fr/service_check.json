@@ -1,0 +1,58 @@
+{
+  "invented_notices": {
+    "messages": 10,
+    "marked_spam": 8,
+    "rows": [
+      {
+        "text": "Votre code de confirmation est 482913. Ne le partagez avec personne.",
+        "result": "spam",
+        "score": 0.9781
+      },
+      {
+        "text": "Votre colis a été livré aujourd'hui à 14h20. Merci de votre confiance.",
+        "result": "spam",
+        "score": 0.9558
+      },
+      {
+        "text": "Rappel : vous avez rendez-vous chez le dentiste demain à 9h30.",
+        "result": "spam",
+        "score": 0.3407
+      },
+      {
+        "text": "Votre virement de 5000 DA a bien été effectué.",
+        "result": "spam",
+        "score": 0.7767
+      },
+      {
+        "text": "Votre facture d'électricité du mois de mars est disponible en agence.",
+        "result": "spam",
+        "score": 0.9377
+      },
+      {
+        "text": "Votre commande est prête, vous pouvez la retirer en magasin.",
+        "result": "spam",
+        "score": 0.8208
+      },
+      {
+        "text": "Votre solde est de 350 DA. Votre forfait est valable jusqu'au 12 mai.",
+        "result": "spam",
+        "score": 0.6836
+      },
+      {
+        "text": "Le cabinet médical sera fermé lundi. Merci de votre compréhension.",
+        "result": "ham",
+        "score": 0.1384
+      },
+      {
+        "text": "Votre dossier d'inscription a été accepté par l'université.",
+        "result": "spam",
+        "score": 0.6062
+      },
+      {
+        "text": "Votre train de 18h05 partira avec 20 minutes de retard.",
+        "result": "ham",
+        "score": 0.1686
+      }
+    ]
+  }
+}

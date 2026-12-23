@@ -1,0 +1,26 @@
+{
+  "en": {
+    "messages": 733,
+    "sent_to": {
+      "en": 728,
+      "fr": 5,
+      "ar": 0
+    }
+  },
+  "fr": {
+    "messages": 945,
+    "sent_to": {
+      "en": 26,
+      "fr": 919,
+      "ar": 0
+    }
+  },
+  "ar": {
+    "messages": 3988,
+    "sent_to": {
+      "en": 0,
+      "fr": 0,
+      "ar": 3988
+    }
+  }
+}

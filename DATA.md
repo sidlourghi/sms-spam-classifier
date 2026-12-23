@@ -1,4 +1,8 @@
-# Data source
+# Data sources
+
+English comes first; [Arabic](#arabic) and [French](#french) follow.
+
+## English
 
 **SMS Spam Collection** (v.1), UCI Machine Learning Repository, dataset 228.
 
@@ -13,8 +17,8 @@ reuse is allowed with appropriate credit. The bundled `readme` adds that Tiago A
 Almeida and José María Gómez Hidalgo hold the copyright, provides the corpus with
 no warranty, and asks users to cite the paper below. Licence checked on 2026-12-22.
 
-The full dataset is not stored in this repository. A few example messages appear in
-`reports/errors_*.csv` and the exploration notebook.
+The full datasets are not stored in this repository. A few example messages appear in
+the `errors_*.csv` and `service_check.json` reports and in the exploration notebook.
 
 ## Citation
 
@@ -55,3 +59,67 @@ Figures are those given in the bundled `readme`.
 Class and origin are linked: most ham is Singaporean, and the spam is largely
 UK-oriented. A model can learn the difference in writing style as well as the
 difference between spam and ham.
+
+## Arabic
+
+**Arabic SMS Spam Dataset for Machine Learning, Deep Learning, and Cybersecurity
+Research**, version 1.0.0, Zenodo. Page: https://zenodo.org/records/24934692.
+Licence: CC BY 4.0.
+
+> Saad, M.A., Aborizka, M.A., Kamel, M., Dahroug, A. (2026). *Arabic SMS Spam Dataset for
+> Machine Learning, Deep Learning, and Cybersecurity Research*. Zenodo.
+> https://doi.org/10.5281/zenodo.24934692
+
+28,429 messages (25,105 ham, 3,324 spam), described as collected in Egypt from 2020 to
+2023. One message without Arabic words and 1,841 near-duplicates were removed, leaving
+26,587 (24,264 ham, 2,323 spam).
+
+**What I measured differs from the description.** The dataset's README says that it covers
+service, bank and login messages. In the file, the ham is almost entirely personal:
+
+| Raw messages containing | Ham | Spam |
+|---|---|---|
+| a digit | 0.3% | 95.2% |
+| a link | 0.0% | 53.0% |
+| a Latin letter | 0.0% | 71.7% |
+
+## French
+
+No single French set with both classes was found, so two were combined.
+
+**Ham: 88milSMS**, on ORTOLANG. Page: https://hdl.handle.net/11403/comere/cmr-88milsms.
+Licence: CC BY 4.0. 88,522 messages given by volunteers around Montpellier in 2011.
+
+> Panckhurst R., Détrie C., Lopez C., Moïse C., Roche M., Verine B. (2016). 88milSMS. A
+> corpus of authentic text messages in French. In Chanier T. (ed) *Banque de corpus
+> CoMeRe*. Ortolang: Nancy.
+
+**Spam: Fishing for Smishing (IMC 2025)**. Page:
+https://github.com/reportsmishing/Smishing-Dataset-IMC25. Licence: CC BY 4.0. Scam texts
+reported by the public; only the French rows are used.
+
+> Agarwal, S., Papasavva, A., Suarez-Tangil, G., Vasek, M. (2025). Fishing for Smishing:
+> Understanding SMS Phishing Infrastructure and Strategies by Mining Public User Reports.
+> *Proceedings of the 2025 ACM Internet Measurement Conference*.
+> https://doi.org/10.1145/3730567.3764431
+
+- At most 20 ham messages per donor were drawn at random (seed 42): a few donors wrote
+  thousands.
+- Replies and warnings from reporting services were dropped, by keyword.
+- Of the 7,372 messages left (6,220 ham, 1,152 spam), 43 had no words after cleaning and
+  1,031 were duplicates, leaving 6,298 (5,804 ham, 494 spam).
+- A few remaining rows are not clearly scams, such as election polls.
+
+The classes differ in year, author and purpose as well as in being spam.
+
+## Duplicates in Arabic and French
+
+The same three passes, on the cleaned text that the model sees, with a threshold of
+**0.65**. In sampled spam pairs from 0.65 to 0.75, most were one template reworded;
+below 0.65 many were different messages.
+
+## Datasets not used
+
+- Machine translations of the English set: they are not real French or Arabic messages.
+- Generated Darija messages: synthetic, and legitimate messages only.
+- Algerian YouTube and forum comments: not SMS, and with no spam labels.

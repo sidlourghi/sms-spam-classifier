@@ -1,0 +1,28 @@
+id,label,text,score
+7143,spam,"Vous venez de payer 23,00 EUR a Le sac a mai... -",0.2328
+7156,spam,"Black <DATE_TIME> ! Offre exceptionnelle à la boutique DARTY.
+
+iPhone XR à 99.90€
+Galaxy <US_DRIVER_LICENSE>+ à 99.90€
+<NAMED_ENTITY>",0.131
+7229,spam,"CONFIDENTIEL
+<LOCATION> QOTMI du 8 avril
+Zemmour et Macron au 2e tour
+<NAMED_ENTITY> 19%
+Zemmour 18%
+<NAMED_ENTITY> 16%
+Mélenchon 14%
+Pécresse 6%
+VOTEZ
+<URL>
+STOP 36025",0.3062
+7366,spam,"<NAMED_ENTITY> (<NAMED_ENTITY>)
+FH 28.5
+NS 25.7
+MLP 20.7
+JLM 10.5
+FB 8.7",0.0033
+948,ham,"Je te disais ne traines pas. Car moi j'ai faim faut faire le lit... Est e que ti seras a la maison vendredi entre 12h et 14h pour le matelas Issue de votre dossier : nº ---------------------------------------------------------------------- Bonjour , Nous avons terminé notre étude relative à votre dossier et nous avons statué en votre faveur. Nous avons pu récupérer la somme de 600,00 EUR, qui vous a été créditée. Cette régularisation peut prendre jusqu'à cinq jours ouvrés. Si le vendeur vous doit encore de l'argent, nous ferons tout ce qui est en notre pouvoir pour récupérer le solde auprès de ce dernier. Vous pouvez être certain que nous prendrons les mesures adaptées à l'encontre du vendeur si la provision du compte de ce dernier est insuffisante pour compléter le remboursement qui vous est dû. Les privilèges associés au compte du vendeur pourront notamment être restreints.",0.846
+7158,spam,"Vous venez de m'appeler c'est à quel sujet merci ? C'est bon tkt c'est fred, j'ai posé la moto",0.0089
+4069,ham,"TR: Nous serons gagnantes au change lol encore félicitations pour vous 2 et votre mariage,jsuis très heureuse pour vous :-)",0.383
+4848,ham,Vous pouvez toujours commencer par un appartement qui vous fera un bon apport pour une grande maison...,0.3278

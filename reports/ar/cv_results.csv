@@ -1,0 +1,4 @@
+model,representation,features,ap_mean,ap_std,recall_at_p98_mean,recall_at_p98_std,params
+naive_bayes,char,False,0.994251,0.000716,0.953867,0.015706,"{'features__char__ngram_range': (3, 5), 'model__alpha': 0.1}"
+logistic_regression,char,False,0.997185,0.000989,0.969250,0.010112,"{'features__char__ngram_range': (3, 5), 'model__alpha': 0.1, 'model__class_weight': None}"
+linear_svm,char,False,0.998027,0.000935,0.982167,0.005958,"{'features__char__ngram_range': (3, 5), 'model__C': 3, 'model__class_weight': None}"

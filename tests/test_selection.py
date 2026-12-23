@@ -15,8 +15,13 @@ def test_cv_choice_prefers_the_simpler_config_when_scores_are_close():
 
 
 def finalist(model, tp, pr_auc, representation="word"):
-    return {"model": model, "representation": representation, "features": False,
-            "tp": tp, "pr_auc": pr_auc}
+    return {
+        "model": model,
+        "representation": representation,
+        "features": False,
+        "tp": tp,
+        "pr_auc": pr_auc,
+    }
 
 
 def test_final_choice_allows_two_messages_of_slack_for_simplicity():
@@ -27,3 +32,14 @@ def test_final_choice_allows_two_messages_of_slack_for_simplicity():
 def test_final_choice_keeps_the_stronger_model_beyond_the_slack():
     rows = [finalist("linear_svm", 62, 0.97), finalist("naive_bayes", 59, 0.965)]
     assert pick_final(rows)["model"] == "linear_svm"
+
+
+def test_no_message_slack_means_only_equal_recall_counts_as_a_tie():
+    rows = [
+        {"model": "naive_bayes", "representation": "char", "features": False}
+        | {"tp": 59, "pr_auc": 0.99},
+        {"model": "linear_svm", "representation": "char", "features": False}
+        | {"tp": 60, "pr_auc": 0.99},
+    ]
+    assert pick_final(rows)["model"] == "naive_bayes"
+    assert pick_final(rows, message_slack=0)["model"] == "linear_svm"

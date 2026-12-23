@@ -1,0 +1,114 @@
+{
+  "raw": {
+    "total": 28429,
+    "ham": 25105,
+    "spam": 3324
+  },
+  "raw_length_characters": {
+    "ham": {
+      "min": 2.0,
+      "median": 37.0,
+      "mean": 41.7,
+      "max": 159.0
+    },
+    "spam": {
+      "min": 29.0,
+      "median": 96.0,
+      "mean": 113.8,
+      "max": 469.0
+    }
+  },
+  "encoding": {
+    "html_entity": {
+      "ham": 0,
+      "spam": 0
+    },
+    "mojibake": {
+      "ham": 0,
+      "spam": 0
+    },
+    "replacement_character": {
+      "ham": 0,
+      "spam": 0
+    },
+    "control_character": {
+      "ham": 0,
+      "spam": 1
+    },
+    "non_ascii": {
+      "ham": 25104,
+      "spam": 3324
+    },
+    "empty_after_cleaning": {
+      "ham": 0,
+      "spam": 0
+    }
+  },
+  "near_duplicate_threshold": 0.65,
+  "removed": {
+    "exact": {
+      "ham": 0,
+      "spam": 0
+    },
+    "normalised": {
+      "ham": 2,
+      "spam": 119
+    },
+    "fuzzy": {
+      "ham": 838,
+      "spam": 882
+    }
+  },
+  "removed_total": 1841,
+  "label_conflicts": 1,
+  "after_dedup": {
+    "total": 26587,
+    "ham": 24264,
+    "spam": 2323
+  },
+  "splits": {
+    "train": {
+      "total": 18610,
+      "ham": 16984,
+      "spam": 1626
+    },
+    "val": {
+      "total": 3988,
+      "ham": 3640,
+      "spam": 348
+    },
+    "test": {
+      "total": 3989,
+      "ham": 3640,
+      "spam": 349
+    }
+  },
+  "seed": 42,
+  "max_cross_split_similarity": 0.6499999999999995,
+  "train_neighbours_of_held_out": {
+    "0.5": {
+      "val": {
+        "ham": 502,
+        "spam": 150
+      },
+      "test": {
+        "ham": 491,
+        "spam": 162
+      }
+    },
+    "0.6": {
+      "val": {
+        "ham": 114,
+        "spam": 42
+      },
+      "test": {
+        "ham": 119,
+        "spam": 54
+      }
+    }
+  },
+  "removed_without_words": {
+    "ham": 1,
+    "spam": 0
+  }
+}

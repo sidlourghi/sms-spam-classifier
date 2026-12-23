@@ -2,6 +2,7 @@
 
 import math
 import re
+from collections.abc import Callable, Iterable
 
 import numpy as np
 
@@ -15,7 +16,7 @@ _PHONE = re.compile(r"(?<!\d)\+?\d(?:[\s-]?\d){6,}")
 _CURRENCY = re.compile(r"[£$€¥]")
 
 
-def model_texts(texts) -> list[str]:
+def model_texts(texts: Iterable[str]) -> list[str]:
     """Clean raw messages the same way for training and prediction."""
     stripped = (_PLACEHOLDERS.sub(" ", clean_text(text)) for text in texts)
     return [_SPACES.sub(" ", text).strip() for text in stripped]
@@ -26,7 +27,7 @@ def _capital_ratio(text: str) -> float:
     return sum(char.isupper() for char in letters) / len(letters) if letters else 0.0
 
 
-SIMPLE_FEATURES = {
+SIMPLE_FEATURES: dict[str, Callable[[str], float]] = {
     "length": lambda text: math.log1p(len(text)),
     "digits": lambda text: math.log1p(sum(char.isdigit() for char in text)),
     "url": lambda text: float(bool(_URL.search(text))),
@@ -36,5 +37,5 @@ SIMPLE_FEATURES = {
 }
 
 
-def simple_feature_matrix(texts, names: tuple[str, ...]) -> np.ndarray:
+def simple_feature_matrix(texts: Iterable[str], names: tuple[str, ...]) -> np.ndarray:
     return np.array([[SIMPLE_FEATURES[name](text) for name in names] for text in texts])

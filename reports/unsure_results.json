@@ -1,0 +1,50 @@
+{
+  "en": {
+    "share": 0.02,
+    "margin": 0.336080322448811,
+    "validation": {
+      "messages": 733,
+      "unsure": 15,
+      "mistakes": 7,
+      "mistakes_unsure": 1
+    },
+    "training_out_of_fold": {
+      "messages": 3418,
+      "unsure": 72,
+      "mistakes": 31,
+      "mistakes_unsure": 14
+    }
+  },
+  "ar": {
+    "share": 0.02,
+    "margin": 0.43317035963347883,
+    "validation": {
+      "messages": 3988,
+      "unsure": 80,
+      "mistakes": 12,
+      "mistakes_unsure": 8
+    },
+    "training_out_of_fold": {
+      "messages": 18610,
+      "unsure": 463,
+      "mistakes": 72,
+      "mistakes_unsure": 61
+    }
+  },
+  "fr": {
+    "share": 0.02,
+    "margin": 0.19755244503030922,
+    "validation": {
+      "messages": 945,
+      "unsure": 19,
+      "mistakes": 5,
+      "mistakes_unsure": 4
+    },
+    "training_out_of_fold": {
+      "messages": 4408,
+      "unsure": 85,
+      "mistakes": 40,
+      "mistakes_unsure": 24
+    }
+  }
+}
