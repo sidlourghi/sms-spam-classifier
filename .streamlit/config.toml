@@ -1,5 +1,7 @@
 [server]
 address = "localhost"
+# Megabytes. Enough for the 50,000 messages that the app accepts.
+maxUploadSize = 20
 
 [browser]
 gatherUsageStats = false

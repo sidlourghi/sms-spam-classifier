@@ -7,8 +7,18 @@ import joblib
 import pandas as pd
 from sklearn.pipeline import Pipeline
 
+from smsspam.calibrate import CALIBRATION_FILE
+from smsspam.extras import load_extras
 from smsspam.languages import LANGUAGES
-from smsspam.model import Prediction, fingerprint, load_model, predict, scores_or_nan
+from smsspam.model import (
+    Prediction,
+    fingerprint,
+    load_model,
+    predict,
+    scores_or_nan,
+    spam_chance,
+)
+from smsspam.rejoin import rejoin
 from smsspam.router import ROUTER_FILE, is_arabic, route
 from smsspam.unsure import load_margins
 
@@ -37,11 +47,15 @@ class Reviewer:
     router: Pipeline
 
     def language_of(self, text: str) -> str:
-        return route(self.router, [text])[0]
+        return self._detect([text])[0]
+
+    def _detect(self, texts: list[str]) -> list[str]:
+        """Split words are put back together first: single letters look like no language."""
+        return route(self.router, [rejoin(text) for text in texts])
 
     def _model_codes(self, texts: list[str], choice: str) -> list[str]:
         if choice == AUTO:
-            return route(self.router, texts)
+            return self._detect(texts)
         if choice == "darija" and "darija" not in self.models:
             return ["ar" if is_arabic(text) else "fr" for text in texts]
         return [choice] * len(texts)
@@ -49,7 +63,9 @@ class Reviewer:
     def explain(self, text: str, choice: str = AUTO) -> tuple[str, Prediction]:
         """Review one message and say which words mattered."""
         code = self._model_codes([text], choice)[0]
-        return _language_name(code, choice), predict(self.models[code], text)
+        return _language_name(code, choice), predict(
+            self.models[code], LANGUAGES[code].repair(text)
+        )
 
     def review(self, texts: list[str], choice: str = AUTO) -> pd.DataFrame:
         """One row per message, in the order given."""
@@ -59,21 +75,25 @@ class Reviewer:
         table["result"] = "unreadable"
         table["score"] = float("nan")
         table["threshold"] = float("nan")
+        table["chance"] = float("nan")
         margins = pd.Series(0.0, index=table.index)
         for code in codes.unique():
             rows = codes.index[codes == code]
             model = self.models[code]
-            scores = scores_or_nan(model["pipeline"], table.loc[rows, "message"].tolist())
+            readable = [LANGUAGES[code].repair(text) for text in table.loc[rows, "message"]]
+            scores = scores_or_nan(model["pipeline"], readable)
             table.loc[rows, "score"] = scores
             table.loc[rows, "threshold"] = model["threshold"]
             margins[rows] = model.get("margin", 0.0)
+            if "calibration" in model:
+                table.loc[rows, "chance"] = spam_chance(scores, model["calibration"])
         is_empty = table["message"].str.strip() == ""
         table.loc[table["score"] >= table["threshold"], "result"] = "spam"
         table.loc[table["score"] < table["threshold"], "result"] = "ham"
         is_unsure = (table["score"] - table["threshold"]).abs() <= margins
         table.loc[is_unsure, "result"] = "unsure"
         table.loc[is_empty, "result"] = "empty"
-        table.loc[is_empty, ["score", "threshold"]] = float("nan")
+        table.loc[is_empty, ["score", "threshold", "chance"]] = float("nan")
         table.loc[is_empty, "language"] = ""
         return table
 
@@ -117,6 +137,10 @@ def load_reviewer(models_dir: Path, personal_dir: Path | None = None) -> Reviewe
         code: {**_load(path, code, personal_dir), "margin": margins.get(code, 0.0)}
         for code, path in paths.items()
     }
+    for code, calibration in load_extras(models_dir, CALIBRATION_FILE).items():
+        # A personal copy scores differently, and its chances were never checked.
+        if "learnt_from" not in models[code]:
+            models[code]["calibration"] = calibration
     router_path = models_dir / ROUTER_FILE
     if not router_path.exists():
         raise FileNotFoundError(f"No router at {router_path}. Run: python -m smsspam.router")

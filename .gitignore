@@ -4,7 +4,8 @@ __pycache__/
 *.egg-info/
 .pytest_cache/
 .ipynb_checkpoints/
-models/*.joblib
-models/unsure.json
+# The tested models are kept in Git for the online demo. A Darija model is not:
+# it is trained on the user's own messages.
+models/darija.joblib
 # Quotes private messages from the user's own file.
 reports/darija/

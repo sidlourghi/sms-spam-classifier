@@ -46,6 +46,15 @@ def test_a_vote_corrects_the_message_and_leaves_the_tested_model_alone(project):
     assert (project / "final.joblib").read_bytes() == before
 
 
+def test_a_vote_on_a_message_with_split_words_is_learnt(project):
+    text = "m.e.e.t s.a.m.i.r a.t.n.o.o.n for the p a r c e l"
+    first = result_of(project, text, personal=True)
+    right = "spam" if first == "ham" else "ham"
+    save_label(config.LABELLED_FILE, text, right, first, "English")
+    assert learn("en", text).result == right
+    assert result_of(project, "meet samir atnoon for the parcel", personal=True) == right
+
+
 def test_only_votes_for_the_same_model_are_used(project):
     save_label(config.LABELLED_FILE, "bonjour", "ham", "spam", "French")
     save_label(config.LABELLED_FILE, "rba7t", "spam", "ham", "Darija (French model)")

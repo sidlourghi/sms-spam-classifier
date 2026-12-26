@@ -1,0 +1,44 @@
+{
+  "slope": 6.3075437287759435,
+  "intercept": 1.186367392699735,
+  "limits": [
+    0.01,
+    0.99
+  ],
+  "training_spam_share": 0.09186658864833236,
+  "chance_at_threshold": 0.5917907989375758,
+  "validation": {
+    "brier_score": 0.010173559494278473,
+    "brier_score_if_always_the_average": 0.08416408667717633,
+    "groups": [
+      {
+        "from": 0.0,
+        "to": 0.1,
+        "messages": 658,
+        "mean_chance": 0.012395932641521942,
+        "spam": 5
+      },
+      {
+        "from": 0.1,
+        "to": 0.5,
+        "messages": 11,
+        "mean_chance": 0.17686245013474766,
+        "spam": 1
+      },
+      {
+        "from": 0.5,
+        "to": 0.9,
+        "messages": 7,
+        "mean_chance": 0.7297001895358604,
+        "spam": 5
+      },
+      {
+        "from": 0.9,
+        "to": 1.0,
+        "messages": 57,
+        "mean_chance": 0.9843051561171327,
+        "spam": 57
+      }
+    ]
+  }
+}

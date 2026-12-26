@@ -13,6 +13,7 @@ from smsspam.clean import dedup_key
 from smsspam.features import SIMPLE_FEATURES, model_texts
 from smsspam.load import load_messages
 from smsspam.normalise import arabic_texts, darija_texts, french_texts
+from smsspam.rejoin import rejoin
 from smsspam.sources import load_arabic, load_darija, load_french
 
 TextCleaner = Callable[[Iterable[str]], list[str]]
@@ -24,6 +25,8 @@ class Language:
     name: str
     load: Callable[[Path], pd.DataFrame]
     clean: TextCleaner
+    # Applied to a message before the trained model reads it; str() changes nothing.
+    repair: Callable[[str], str] = str
     # Defaults for the languages added after English. Only character n-grams are
     # tried, and no length, digit or link features: see normalise.py.
     near_duplicate_threshold: float = 0.65
@@ -85,6 +88,7 @@ ENGLISH = English(
     name="English",
     load=lambda raw_dir: load_messages(raw_dir / config.RAW_FILE.name),
     clean=model_texts,
+    repair=rejoin,
     near_duplicate_threshold=config.NEAR_DUPLICATE_THRESHOLD,
     residual_levels=config.RESIDUAL_LEVELS,
     representations=("word", "char", "both"),

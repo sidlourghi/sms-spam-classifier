@@ -11,6 +11,9 @@ from sklearn.pipeline import Pipeline
 from smsspam.explain import word_contributions
 from smsspam.pipelines import spam_scores
 
+# The few hundred validation messages cannot support a claim closer to certainty.
+CHANCE_LIMITS = (0.01, 0.99)
+
 
 @dataclass(frozen=True)
 class Prediction:
@@ -18,6 +21,8 @@ class Prediction:
     score: float
     threshold: float
     words: list[tuple[str, float]]
+    # Chance of spam, for a model whose scores were calibrated.
+    chance: float | None = None
 
 
 def fingerprint(path: Path) -> str:
@@ -41,6 +46,12 @@ def scores_or_nan(pipeline: Pipeline, texts: list[str]) -> np.ndarray:
     return np.where(features.getnnz(axis=1) > 0, scores, np.nan)
 
 
+def spam_chance(scores: np.ndarray, calibration: dict[str, float]) -> np.ndarray:
+    """Chances of spam fitted by calibrate.py; NaN stays NaN."""
+    log_odds = calibration["slope"] * scores + calibration["intercept"]
+    return np.clip(1 / (1 + np.exp(-log_odds)), *CHANCE_LIMITS)
+
+
 def predict(model: dict, text: str) -> Prediction:
     if not text.strip():
         raise ValueError("The message is empty")
@@ -51,4 +62,7 @@ def predict(model: dict, text: str) -> Prediction:
     label = "spam" if score >= threshold else "ham"
     if abs(score - threshold) <= model.get("margin", 0.0):
         label = "unsure"
-    return Prediction(label, score, threshold, word_contributions(pipeline, text))
+    chance = None
+    if "calibration" in model:
+        chance = float(spam_chance(np.array([score]), model["calibration"])[0])
+    return Prediction(label, score, threshold, word_contributions(pipeline, text), chance)

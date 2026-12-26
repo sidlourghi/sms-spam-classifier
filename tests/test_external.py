@@ -1,0 +1,58 @@
+import pandas as pd
+import pytest
+
+from smsspam.external import language_group, report, without_known_messages
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [
+        ("Your parcel is on the way, track it here", "english"),
+        ("Bes, naka-register ka na sa promo ng Smart", "filipino"),
+        ("5000 pesos 09171234567", "unclear"),
+    ],
+)
+def test_messages_are_grouped_by_their_common_short_words(text, expected):
+    assert language_group(text) == expected
+
+
+def test_messages_already_in_the_project_and_repeats_are_removed():
+    new = pd.DataFrame(
+        {
+            "text": [
+                "Claim your free prize now, call 08001234567",
+                "Your package is waiting at the depot, pay the fee today",
+                "Your package is waiting at the depot, pay the fee today!",
+                "Lunch with my sister tomorrow afternoon?",
+            ],
+            "label": ["spam", "spam", "spam", "ham"],
+            "source": ["a", "a", "a", "a"],
+        }
+    )
+    kept = without_known_messages(new, known=["claim your FREE prize now call 08009999999"])
+    assert kept["text"].tolist() == [new["text"][1], new["text"][3]]
+
+
+def test_report_scores_each_source_and_class_with_every_method(artifact):
+    data = pd.DataFrame(
+        {
+            "text": ["claim your f.r.e.e prize", "win a prize", "are you home", "see you at 5"],
+            "label": ["spam", "spam", "ham", "ham"],
+            "source": ["one", "one", "one", "two"],
+            "group": ["english"] * 4,
+        }
+    )
+    calibration = {"slope": 2.0, "intercept": 0.0}
+    result = report({**artifact, "calibration": calibration, "margin": 0.0}, data)
+    rows = {(r["source"], r["label"], r["method"]): r for r in result["rows"]}
+    assert rows["one", "spam", "app"]["messages"] == 2
+    assert rows["one", "spam", "app"]["flagged"] == 2
+    assert rows["two", "ham", "digit_or_link_rule"]["flagged"] == 1
+    assert {r["method"] for r in result["rows"]} == {
+        "model",
+        "app",
+        "keyword_rule",
+        "digit_or_link_rule",
+    }
+    assert result["disguised_spam"]["one"]["not_disguised"]["after"] == 2
+    assert sum(g["messages"] for g in result["chances"]["one"]["groups"]) == 3

@@ -32,8 +32,10 @@ class Learnt:
 
 
 def votes_for(code: str) -> Messages:
+    """The votes for one model, as that model will read them."""
     votes = load_split(config.LABELLED_FILE)
-    return Messages.from_frame(votes[votes["language"].map(code_of) == code])
+    votes = votes[votes["language"].map(code_of) == code]
+    return Messages.from_frame(votes.assign(text=votes["text"].map(LANGUAGES[code].repair)))
 
 
 def refit(code: str) -> tuple[dict, dict]:
@@ -65,7 +67,7 @@ def learn(code: str, text: str) -> Learnt:
         for m in (base, model)
     )
     margin = load_margins(config.MODELS_DIR).get(code, 0.0)
-    result = predict({**model, "margin": margin}, text).label
+    result = predict({**model, "margin": margin}, LANGUAGES[code].repair(text)).label
     return Learnt(result, len(votes_for(code).texts), before, after)
 
 

@@ -71,6 +71,11 @@ def load_darija(raw_dir: Path) -> pd.DataFrame:
     path = raw_dir / "darija.csv"
     if not path.exists():
         raise FileNotFoundError(f"Put your own labelled messages in {path} (columns: text,label)")
+    return read_labelled(path)
+
+
+def read_labelled(path: Path) -> pd.DataFrame:
+    """Read a CSV file with the columns text and label (ham or spam)."""
     data = read_table(path.name, path.read_bytes())
     if not {"text", "label"} <= set(data.columns):
         raise ValueError(f"{path.name} needs columns named text and label")

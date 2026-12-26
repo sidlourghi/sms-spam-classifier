@@ -5,7 +5,10 @@ The first part describes the English model. The French and Arabic models are at 
 ## Model
 
 - Linear SVM on TF-IDF of character 2-4-grams (within words), C = 1, no class weights.
-- Output: a signed score. A message is spam if the score is at least -0.129.
+- Output: a signed score. A message is spam if the score is at least -0.129. The app shows it as a
+  chance of spam (59% at the threshold); on validation its mean squared error is 0.010.
+- Before the model reads a message, split words such as `F.R.E.E` are rejoined. This changes none
+  of the test messages.
 - Built with scikit-learn 1.10.0; runs on CPU.
 
 ## Intended use
@@ -33,20 +36,24 @@ test shows how much these small sets vary.
 
 ## Choice of model
 
-Overrides a pre-set simplicity rule that picked Naive Bayes; see the README.
+Overrides a pre-set simplicity rule that picked Naive Bayes; see the
+[details](docs/details.md#model-choice-validation-set).
 
 ## Weaknesses
 
 - Misses spam that has no phone number or price, or reads like a personal message.
-- Splitting words (`F.R.E.E`) across a whole message cuts spam caught from 60 to 27 of 67.
+- Splitting words (`F.R.E.E`) across a whole message cut spam caught from 60 to 27 of 67 on the
+  test set. Rejoining them brings it from 23 back to 62 of 68 on validation spam. Uneven splits
+  (`F.R E.E`) still work against the model: 28 of 68.
 - Learns writing style along with spam, because ham and spam come from different places.
 - Data is old and contains specific numbers that the model has memorised.
 
 ## Ethics and privacy
 
-The corpus contains real messages from volunteers and public sources. The app runs
-locally and does not store the text you paste. A false positive can hide an
-important message, so filtered messages should always remain recoverable.
+The corpus contains real messages from volunteers and public sources. The app
+runs locally and stores only the messages you vote on, on your computer. The online version has
+no votes and saves no message. A false positive can hide an important message, so filtered
+messages should always remain recoverable.
 
 ## French and Arabic models
 

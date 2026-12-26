@@ -1,6 +1,9 @@
-"""Local web page for checking one message or a whole file.
+"""Web page for checking one message or a whole file.
 
 Usage: streamlit run src/smsspam/app.py
+
+The online version (online/streamlit_app.py) uses the same page without votes: a server
+would mix the votes and messages of all its visitors.
 """
 
 import zlib
@@ -10,8 +13,10 @@ import pandas as pd
 import streamlit as st
 
 from smsspam import config
+from smsspam.calibrate import describe_cutoffs
 from smsspam.corrections import count_votes, load_votes, replace_votes, save_label
 from smsspam.learning import learn, refit
+from smsspam.model import Prediction
 from smsspam.review import AUTO, Reviewer, code_of, load_reviewer, notices
 from smsspam.upload import read_table, results_csv, suggest_column
 
@@ -23,11 +28,18 @@ CHOICES = {
     "Arabic": "ar",
     "Darija (experimental)": "darija",
 }
+DECIMALS = {"score": 3, "threshold": 3, "chance": 2}
 RESULTS = ("spam", "ham", "unsure", "unreadable", "empty")
 RESULT_HELP = (
     "Ham means not spam. Unsure means too close to call: check these yourself. "
     "Unreadable means that no words were left that the model for that language can read. "
-    "Each language has its own score scale and threshold, so do not compare scores between them."
+    "Each language has its own score scale and threshold, so do not compare scores between them. "
+    "The chance of spam is given for English only. The downloaded file also has the thresholds."
+)
+ONLINE_NOTICE = (
+    "Online demo. Messages are sent to a server to be reviewed, and this app does not save "
+    "them. Please do not enter private messages. Voting, which teaches the app, works only "
+    "when you run it on your own computer."
 )
 
 
@@ -41,9 +53,9 @@ def cached_reviewer(models_dir: str, personal_dir: str | None, version: tuple) -
     return load_reviewer(Path(models_dir), Path(personal_dir) if personal_dir else None)
 
 
-@st.cache_data(max_entries=1, show_spinner="Reviewing messages")
+@st.cache_data(max_entries=1, show_spinner="Reviewing messages", scope="session")
 def cached_review(source: tuple, messages: list[str], choice: str) -> pd.DataFrame:
-    """Kept in memory only, so that selecting a row does not review the file again."""
+    """Kept in memory, for this visitor only, so that selecting a row stays fast."""
     return cached_reviewer(*source).review(messages, choice)
 
 
@@ -109,12 +121,33 @@ def show_vote_notice() -> None:
         {"success": st.success, "warning": st.warning, "error": st.error}[kind](text)
 
 
-def show_message(reviewer: Reviewer, message: str, choice: str, key: str) -> None:
+def show_score(reviewer: Reviewer, language: str, result: Prediction) -> None:
+    if result.chance is None:
+        st.metric("Spam score", f"{result.score:.3f}")
+        st.caption(
+            f"Language: {language}. Spam if the score is at least {result.threshold:.3f}. "
+            "Each language has its own scale."
+        )
+        return
+    st.metric("Chance of spam", f"{result.chance:.0%}")
+    st.caption(
+        f"Language: {language}. {describe_cutoffs(reviewer.models[code_of(language)])} "
+        "The chance is an estimate for messages like those the model was trained on."
+    )
+
+
+def show_message(reviewer: Reviewer, message: str, choice: str, key: str | None) -> None:
+    """Show the result and its reasons, then ask for a vote unless key is None."""
     language, result = reviewer.explain(message, choice)
     if result.label == "unreadable":
         st.info("Unreadable: no words in this message could be read by the model.")
+    else:
+        show_result(reviewer, language, result)
+    if key is not None:
         ask_for_vote(message, language, result.label, key)
-        return
+
+
+def show_result(reviewer: Reviewer, language: str, result: Prediction) -> None:
     if result.label == "unsure":
         leaning = "spam" if result.score >= result.threshold else "not spam"
         st.warning(f"Unsure: check this one yourself. It leans towards {leaning}.")
@@ -122,11 +155,7 @@ def show_message(reviewer: Reviewer, message: str, choice: str, key: str) -> Non
         st.error("Spam")
     else:
         st.success("Ham (not spam)")
-    st.metric("Spam score", f"{result.score:.3f}")
-    st.caption(
-        f"Language: {language}. Spam if the score is at least {result.threshold:.3f}. "
-        "Each language has its own scale."
-    )
+    show_score(reviewer, language, result)
     show_notices({language})
     st.subheader("Words that influenced the score")
     st.caption("Compare the words with each other: they do not add up to the score above.")
@@ -134,7 +163,6 @@ def show_message(reviewer: Reviewer, message: str, choice: str, key: str) -> Non
     words["contribution"] = words["contribution"].round(3)
     words["pushes towards"] = ["spam" if value > 0 else "ham" for value in words["contribution"]]
     st.dataframe(words, hide_index=True)
-    ask_for_vote(message, language, result.label, key)
 
 
 def choose_messages() -> list[str] | None:
@@ -159,7 +187,7 @@ def choose_messages() -> list[str] | None:
     return table[column].tolist()
 
 
-def show_file(source: tuple, messages: list[str], choice: str) -> None:
+def show_file(source: tuple, messages: list[str], choice: str, can_vote: bool) -> None:
     results = cached_review(source, messages, choice)
     counts = results["result"].value_counts()
     for column, name in zip(st.columns(len(RESULTS)), RESULTS, strict=True):
@@ -171,14 +199,20 @@ def show_file(source: tuple, messages: list[str], choice: str) -> None:
     # The key changes with the content, so an old selection cannot point at a new row.
     content = zlib.crc32(repr((source, messages, choice, shown)).encode("utf-8", "surrogatepass"))
     table = st.dataframe(
-        visible.round(3),
+        visible.round(DECIMALS),
         hide_index=True,
+        column_order=["message", "language", "result", "chance", "score"],
+        placeholder="",
+        column_config={"chance": st.column_config.NumberColumn(format="percent")},
         key=f"results_{content}",
         on_select="rerun",
         selection_mode="single-row",
     )
     st.download_button(
-        "Download all results (CSV)", results_csv(results.round(3)), "sms_review.csv", "text/csv"
+        "Download all results (CSV)",
+        results_csv(results.round(DECIMALS)),
+        "sms_review.csv",
+        "text/csv",
     )
     selected = table["selection"]["rows"]
     if not selected:
@@ -188,7 +222,8 @@ def show_file(source: tuple, messages: list[str], choice: str) -> None:
     st.divider()
     st.text(message)
     if message.strip():
-        show_message(cached_reviewer(*source), message, choice, key=f"file_{content}")
+        key = f"file_{content}" if can_vote else None
+        show_message(cached_reviewer(*source), message, choice, key)
 
 
 def save_changes(votes: pd.DataFrame, edited: pd.DataFrame) -> tuple[str, str]:
@@ -244,9 +279,11 @@ def show_votes() -> None:
         st.rerun()
 
 
-def main() -> None:
+def main(online: bool = False) -> None:
     st.title("SMS spam classifier")
-    version = personal_version()
+    if online:
+        st.info(ONLINE_NOTICE)
+    version = () if online else personal_version()
     # Always present, even when empty: tabs that move on the page jump back to the first one.
     with st.container():
         use_votes = bool(version) and st.checkbox(
@@ -261,17 +298,20 @@ def main() -> None:
     with st.container():
         show_vote_notice()
     choice = CHOICES[st.selectbox("Language", list(CHOICES))]
-    one, many, mine = st.tabs(["One message", "Upload a file", "My votes"])
+    names = ["One message", "Upload a file"]
+    one, many, *mine = st.tabs(names if online else [*names, "My votes"])
     with one:
         message = st.text_area("Paste a message")
         if message.strip():
-            show_message(reviewer, message, choice, key="one")
+            show_message(reviewer, message, choice, key=None if online else "one")
     with many:
         messages = choose_messages()
         if messages is not None:
-            show_file(source, messages, choice)
-    with mine:
-        show_votes()
+            show_file(source, messages, choice, can_vote=not online)
+    if not online:
+        with mine[0]:
+            show_votes()
 
 
-main()
+if __name__ == "__main__":
+    main()

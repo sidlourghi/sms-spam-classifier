@@ -4,6 +4,7 @@ from conftest import HAM, SPAM, write_split
 from streamlit.testing.v1 import AppTest
 
 from smsspam import config
+from smsspam.calibrate import save_calibration
 from smsspam.load import load_split
 from smsspam.model import predict
 from smsspam.router import ROUTER_FILE, train_router
@@ -12,6 +13,7 @@ from smsspam.unsure import save_margin
 WRONG_SPAM = "👎 Wrong, it is spam"
 WRONG_NOT_SPAM = "👎 Wrong, it is not spam"
 APP = str(config.ROOT / "src" / "smsspam" / "app.py")
+ONLINE_APP = str(config.ROOT / "online" / "streamlit_app.py")
 
 
 def analyse(message: str) -> AppTest:
@@ -226,3 +228,38 @@ def test_editing_votes_waits_for_the_save_button():
     app = analyse("see you at home")
     button(app, WRONG_SPAM).click().run()
     assert button(app, "Save changes").form_id
+
+
+def test_calibrated_model_shows_the_chance_of_spam():
+    save_calibration(config.MODELS_DIR, {"slope": 2.0, "intercept": 0.0})
+    app = analyse("claim your free prize")
+    assert app.metric[0].label == "Chance of spam"
+    assert app.metric[0].value.endswith("%")
+    assert any("Spam from 50%" in caption.value for caption in app.caption)
+
+
+def run_online(message: str) -> AppTest:
+    app = AppTest.from_file(ONLINE_APP, default_timeout=30).run()
+    app.text_area[0].input(message).run()
+    assert not app.exception
+    return app
+
+
+def test_online_version_reviews_but_cannot_save_anything():
+    app = run_online("claim your free prize")
+    assert "Spam" in app.error[0].value
+    assert not app.button
+    assert [tab.label for tab in app.tabs] == ["One message", "Upload a file"]
+    assert not config.LABELLED_FILE.exists()
+
+
+def test_online_version_warns_about_private_messages():
+    assert any("private" in info.value for info in run_online("see you at home").info)
+
+
+def test_online_version_ignores_what_was_learnt_on_this_computer():
+    app = analyse("see you at home")
+    button(app, WRONG_SPAM).click().run()
+    online = run_online("see you at home")
+    assert "Ham" in online.success[0].value
+    assert not online.checkbox

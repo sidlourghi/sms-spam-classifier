@@ -12,9 +12,10 @@ from pathlib import Path
 import numpy as np
 
 from smsspam import config
+from smsspam.extras import load_extras, save_extra
 from smsspam.languages import LANGUAGES, Language
 from smsspam.load import Messages, load_split, write_json
-from smsspam.model import fingerprint, load_model
+from smsspam.model import load_model
 from smsspam.pipelines import out_of_fold_scores, spam_scores
 
 UNSURE_SHARE = 0.02
@@ -37,24 +38,14 @@ def range_check(labels: np.ndarray, scores: np.ndarray, threshold: float, margin
     }
 
 
-def _read(path: Path) -> dict:
-    return json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-
-
 def save_margin(models_dir: Path, code: str, margin: float) -> None:
-    model_path = models_dir / LANGUAGES[code].model_path.name
-    entry = {"margin": margin, "model": fingerprint(model_path)}
-    write_json({**_read(models_dir / MARGINS_FILE), code: entry}, models_dir / MARGINS_FILE)
+    save_extra(models_dir, MARGINS_FILE, code, {"margin": margin})
 
 
 def load_margins(models_dir: Path) -> dict[str, float]:
     """Only the margins that were chosen for the current models."""
-    margins = {}
-    for code, entry in _read(models_dir / MARGINS_FILE).items():
-        path = models_dir / LANGUAGES[code].model_path.name
-        if path.exists() and fingerprint(path) == entry["model"]:
-            margins[code] = entry["margin"]
-    return margins
+    extras = load_extras(models_dir, MARGINS_FILE)
+    return {code: values["margin"] for code, values in extras.items()}
 
 
 def run(language: Language) -> dict:

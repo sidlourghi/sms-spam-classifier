@@ -28,6 +28,8 @@ def main() -> None:
     print(f"label: {result.label}")
     if result.label != "unreadable":
         print(f"spam score: {result.score:.3f} (spam if at least {result.threshold:.3f})")
+        if result.chance is not None:
+            print(f"chance of spam: {result.chance:.0%}")
         print("strongest words (+ towards spam, - towards ham):")
     for word, value in result.words[:8]:
         print(f"  {value:+.3f}  {word}")

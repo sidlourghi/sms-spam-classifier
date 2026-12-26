@@ -1,0 +1,3 @@
+# Used instead of the settings at the top of the project, which keep the app on this computer.
+[server]
+address = "0.0.0.0"
