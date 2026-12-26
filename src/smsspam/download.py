@@ -1,4 +1,6 @@
-"""Download the English, Arabic and French data. No account is needed.
+"""Download the training data and the two sets used to test the English model again.
+
+No account is needed.
 
 Usage: python -m smsspam.download
 """
@@ -9,7 +11,8 @@ import zipfile
 from dataclasses import dataclass
 from pathlib import Path
 
-from smsspam.config import RAW_DIR
+from smsspam.config import EXTERNAL_DIR, RAW_DIR
+from smsspam.external_sources import COMPILATION_FILE, INBOX_FILE
 from smsspam.sources import ARABIC_FILE, HAM_FILE, SPAM_FILE
 
 
@@ -51,6 +54,19 @@ SOURCES = (
         sha256="1bbd1e9e82c3ea023112207b80da268a5c4a07d2353c2b0898360ab037fa9a64",
         folder="fr",
         file_name=SPAM_FILE,
+    ),
+    Source(
+        url="https://raw.githubusercontent.com/scottleechua/data/"
+        f"ad50c348c53f738645f78ee8baa8be5082a1de91/spam-and-marketing-sms/{INBOX_FILE}",
+        sha256="a3724dca065ee8ed23eb18fb6382657e2559f2b0c0364aaf9c14277af1974e32",
+        folder=EXTERNAL_DIR.name,
+        file_name=INBOX_FILE,
+    ),
+    Source(
+        url=f"https://zenodo.org/records/25485809/files/{COMPILATION_FILE}?download=1",
+        sha256="9f644f15c860199e16ac1235b414537766a3ee27b26593499470f9db5849367a",
+        folder=EXTERNAL_DIR.name,
+        file_name=COMPILATION_FILE,
     ),
 )
 

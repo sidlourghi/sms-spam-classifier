@@ -1,20 +1,27 @@
 """Score the finished English model on messages from other collections.
 
+Usage: python -m smsspam.external   (after smsspam.download)
+
 The plan in docs/new_data_test.md was written before any of these messages was scored.
 Nothing here trains, tunes or chooses anything.
 """
 
+import json
 import re
+from pathlib import Path
 
 import numpy as np
 import pandas as pd
 
+from smsspam import config
 from smsspam.baselines import DigitOrLinkRule, KeywordRule
-from smsspam.calibrate import calibration_check
+from smsspam.calibrate import CALIBRATION_FILE, calibration_check
 from smsspam.check_file import share_flagged
-from smsspam.config import NEAR_DUPLICATE_THRESHOLD, SEED
 from smsspam.dedup import best_similarity, deduplicate
-from smsspam.model import spam_chance
+from smsspam.external_sources import load_compilation, load_inbox
+from smsspam.extras import load_extras
+from smsspam.load import load_messages, write_json
+from smsspam.model import load_model, spam_chance
 from smsspam.pipelines import spam_scores
 from smsspam.rejoin import rejoin
 from smsspam.rejoin_check import disguised
@@ -51,9 +58,23 @@ def language_group(text: str) -> str:
 def without_known_messages(data: pd.DataFrame, known: list[str]) -> pd.DataFrame:
     """Drop repeats, and anything close to a message this project already used."""
     numbered = data.assign(id=range(len(data)))
-    kept, _ = deduplicate(numbered, NEAR_DUPLICATE_THRESHOLD)
-    is_new = best_similarity(kept["text"], known) < NEAR_DUPLICATE_THRESHOLD
+    kept, _ = deduplicate(numbered, config.NEAR_DUPLICATE_THRESHOLD)
+    is_new = best_similarity(kept["text"], known) < config.NEAR_DUPLICATE_THRESHOLD
     return kept[is_new].drop(columns="id").reset_index(drop=True)
+
+
+def prepare(raw_dir: Path, known: list[str]) -> tuple[pd.DataFrame, list[dict]]:
+    """Return the messages to score, and how many each source had before and after."""
+    collections = [load(raw_dir) for load in (load_inbox, load_compilation)]
+    data = pd.concat([without_known_messages(part, known) for part in collections])
+    data["group"] = data["text"].map(language_group)
+    before = pd.concat(collections)["source"].value_counts()
+    counts = pd.crosstab(data["source"], data["group"])
+    steps = []
+    for source, groups in counts.iterrows():
+        sizes = {"messages": int(before[source]), "distinct": int(groups.sum())}
+        steps.append({"source": source, **sizes, **{name: int(n) for name, n in groups.items()}})
+    return data.reset_index(drop=True), steps
 
 
 def _flags(model: dict, texts: list[str]) -> dict[str, np.ndarray]:
@@ -92,7 +113,9 @@ def report(model: dict, data: pd.DataFrame) -> dict:
     english = data[(data["group"] == "english") & data["label"].isin(["spam", "ham"])]
     spam = english[english["label"] == "spam"]
     samples = {
-        source: part.sample(min(len(part), DISGUISE_SAMPLE), random_state=SEED)["text"].tolist()
+        source: part.sample(min(len(part), DISGUISE_SAMPLE), random_state=config.SEED)[
+            "text"
+        ].tolist()
         for source, part in spam.groupby("source")
     }
     return {
@@ -100,3 +123,17 @@ def report(model: dict, data: pd.DataFrame) -> dict:
         "disguised_spam": {source: disguised(model, texts) for source, texts in samples.items()},
         "chances": {name: _chances(model, part) for name, part in english.groupby("collection")},
     }
+
+
+def main() -> None:
+    known = load_messages(config.RAW_FILE)["text"].tolist()
+    data, steps = prepare(config.EXTERNAL_DIR, known)
+    calibration = load_extras(config.MODELS_DIR, CALIBRATION_FILE)["en"]
+    model = {**load_model(config.MODEL_PATH), "calibration": calibration}
+    results = {"preparation": steps, **report(model, data)}
+    write_json(results, config.REPORTS_DIR / "external_results.json")
+    print(json.dumps(results, indent=2))
+
+
+if __name__ == "__main__":
+    main()

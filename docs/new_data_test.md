@@ -1,6 +1,8 @@
 # Test on newer messages: the plan
 
-Written and committed **before** any of these messages was downloaded or scored.
+Written and committed **before** any of these messages was downloaded or scored. The section
+[Changes after reading the data](#changes-after-reading-the-data) was added after the download, and
+also before the first score.
 
 ## Question
 
@@ -91,3 +93,37 @@ alarms than personal messages.
 
 The result is published whatever it is. The model, threshold, rule and chances are not changed
 because of it. An improvement would need training on modern messages and another new test set.
+
+## Changes after reading the data
+
+The files were read to write the loading code, without giving any message to a model. What was found,
+and what changed:
+
+1. **The Nigerian ham has two kinds, now reported separately.** `exais_people` was sent from phone
+   numbers. `exais_services` was sent under a name or a short number: bank notices, but also operator
+   adverts that its authors labelled as ham. A flagged advert there is hardly a mistake, so the
+   false alarm rate of that source is an upper limit.
+2. **The Nigerian messages are not from the 2020s.** The years they mention are mostly 2014. They
+   test other people and another country, not newer messages.
+3. **The compilation authors' own ham is `authors_services`:** Lithuanian shops, operators and public
+   services in English, apparently translated. It also contains adverts, and almost every message has
+   a link.
+4. **Few distinct messages are left.** One campaign was often sent hundreds of times: 12,927 scams
+   come down to 543, of which 406 are English.
+5. **Only 11 distinct English announcements are left in the inbox**, and several of them warn about
+   scams. No false alarm rate can be concluded from 11 messages.
+6. **Some scams are altered by their source.** Web addresses that look like e-mail addresses were
+   replaced by "[email protected]", and some words are masked, such as "p***word". They are left as
+   they are.
+7. Two rows of the inbox have an extra field and ten or so private notices were not redacted. They are
+   not used.
+
+| Source | Label | Messages | Distinct and new | English |
+|---|---|---|---|---|
+| `inbox_spam` | spam | 829 | 495 | 282 |
+| `gateway` | spam | 12,927 | 543 | 406 |
+| `inbox_gov` | ham | 148 | 48 | 11 |
+| `exais_people` | ham | 1,833 | 1,426 | 981 |
+| `exais_services` | ham, with adverts | 1,056 | 454 | 371 |
+| `authors_services` | ham, with adverts | 367 | 136 | 132 |
+| `inbox_ads` | adverts, neither | 1,018 | 642 | 547 |

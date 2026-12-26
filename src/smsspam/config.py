@@ -4,6 +4,8 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[2]
 RAW_DIR = ROOT / "data" / "raw"
+# Messages used only to test the finished English model; never for training or choices.
+EXTERNAL_DIR = RAW_DIR / "external"
 PROCESSED_DIR = ROOT / "data" / "processed"
 REPORTS_DIR = ROOT / "reports"
 MODELS_DIR = ROOT / "models"
