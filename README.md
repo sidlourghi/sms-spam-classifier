@@ -41,11 +41,15 @@ change, on messages from other collections. The plan was committed before they w
 | Spam received by one person, 2022 to 2026 | 155 of 282 = **55%** | 49% to 61% |
 | Scams sent through SMS gateways, 2022 to 2023 | 229 of 406 = **56%** | 52% to 61% |
 | Personal messages, Nigeria, about 2014 | 40 of 981 = **4%** | 3% to 6% |
-| Bank, operator and service messages, Nigeria | 149 of 371 = **40%** | 35% to 45% |
+| Bank, operator and service messages, Nigeria, about 2014 \* | 149 of 371 = **40%** | 35% to 45% |
+| Shop, operator and service messages, Lithuania \* | 109 of 132 = **83%** | 75% to 88% |
+
+\* Not spam according to their authors, but some are adverts, so these are upper limits for false alarms.
 
 **The model does not carry over well to newer spam.** It learnt the prizes and premium numbers of
-2011, and misses almost half of the later casino, parcel and account scams. It also takes the
-amounts and numbers in a bank notice for signs of spam.
+2011, and misses almost half of the later casino, parcel and account scams. It still recognises
+personal messages, but it cannot tell spam from messages sent by banks and shops: the numbers in a
+bank notice look like spam to it.
 [Plan, results and what went wrong](docs/new_data_test.md).
 
 ### French and Arabic
@@ -72,7 +76,8 @@ The SVM beat logistic regression by only 2 validation messages. The
 
 ## Main limits
 
-- **Old data.** The English model catches only about 55% of newer spam, as shown above.
+- **Old data.** The English model catches only about 55% of newer spam and flags many genuine
+  service messages, as shown above.
 - **Source and class are mixed up.** Ham and spam come from different places, so part of
   what the models learn is style. The French and Arabic scores are probably too high as well.
 - **Genuine notices.** The French model marked 8 of 10 invented bank, delivery and code

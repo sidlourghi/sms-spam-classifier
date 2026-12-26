@@ -1,7 +1,8 @@
 # Test on newer messages
 
-**Result: the English model catches about 55% of newer spam, against 90% on its own test set, and
-marks 40% of automatic notices as spam.** See [Results](#results).
+**Result: the English model catches about 55% of newer spam, against 90% on its own test set. It
+wrongly marks 4% of personal messages, but 40% to 83% of messages from banks, shops and other
+services.** See [Results](#results).
 
 The plan was written and committed **before** any of these messages was downloaded or scored. The
 section [Changes after reading the data](#changes-after-reading-the-data) was added after the
@@ -140,10 +141,16 @@ Scored once, on 26 December 2026. English messages, with the finished model:
 | **Spam** in one inbox, 2022 to 2026 | 155 of 282 | **55%** | 49% to 61% |
 | **Scams** from SMS gateways, 2022 to 2023 | 229 of 406 | **56%** | 52% to 61% |
 | **Ham:** people, Nigeria, about 2014 | 40 of 981 | **4%** | 3% to 6% |
-| **Ham:** banks, operators and services, Nigeria | 149 of 371 | **40%** | 35% to 45% |
-| **Ham:** shops, operators and services, Lithuania | 109 of 132 | **83%** | 75% to 88% |
+| **Ham:** banks, operators and services, Nigeria, about 2014 \* | 149 of 371 | **40%** | 35% to 45% |
+| **Ham:** shops, operators and services, Lithuania \* | 109 of 132 | **83%** | 75% to 88% |
 | Ham: government announcements in the inbox | 4 of 11 | 36% | 15% to 65% |
 | Adverts of known companies in the inbox | 332 of 547 | 61% | 57% to 65% |
+
+\* These include adverts that their authors labelled as ham, so the rates are upper limits for genuine
+notices. The Lithuanian messages are also apparently translated, and nearly all contain a link.
+
+All labels were used as supplied. Some of the gateway "scams" read like ordinary shop adverts, so that
+figure is approximate too.
 
 On its own test set the model caught 60 of 67 spam messages (90%) and marked 0 of 666 ham messages.
 Both parts of the expectation were right: fewer scams caught, and more false alarms on notices than on
@@ -157,8 +164,12 @@ personal messages. The size of the drop is the important result.
 | Scams from gateways | 56% | 12% | 100% |
 | Ham: people, Nigeria | 4% | 3% | 45% |
 | Ham: services, Nigeria | 40% | 11% | 84% |
+| Ham: services, Lithuania | 83% | 25% | 100% |
 
-The model separates spam from ham better than either rule, but no longer well.
+The model still tells spam from **personal** messages: about 55% against 4%. It does not reliably tell spam
+from **service** messages, of which it marks 40% and 83%. No method is good here. The
+keyword rule raises fewer false alarms but misses most gateway scams, and the digit-or-link rule marks
+nearly everything that is not personal.
 
 **Split words.** Rejoining also works on messages it was not designed on. With `F.R.E.E` in every word,
 spam caught goes from 1 back to 147 of 282 in the inbox, and from 3 to 207 of 406 for the scams. It adds
@@ -176,7 +187,8 @@ on them. All results are in [`external_results.json`](../reports/external_result
 
 This part was **not planned**. It was added after the first score, to understand it, and changes nothing.
 
-*What the app would answer.* The app says "unsure" when the score is near the threshold. On its own
+*What the app would answer, with English selected.* The app says "unsure" when the score is near the
+threshold. On its own
 validation messages that is 2% of them. Here it is far more often:
 
 | Messages | Spam | Unsure | Ham |
@@ -189,12 +201,13 @@ validation messages that is 2% of them. Here it is far more often:
 So most newer spam is not called safe: the app wrongly says "ham" for 14% and 7% of it. A sudden rise
 in "unsure" answers is also a sign that the messages no longer look like the training data.
 
-*What it recognises.* In the inbox it caught 68% of the spam with words such as *free*, *bonus* or
-*claim*, and 31% of the rest. It recognises the vocabulary of 2011 adverts much better than anything
-newer.
+*What it recognises.* It does better with prize words such as *free*, *bonus* or *claim*, which were common
+in the adverts of 2011. In the inbox it caught 124 of 183 spam messages with such a word (68%) and 31 of 99
+without (31%). Few gateway scams contain one: it caught 17 of those 20, and 212 of the 386 others (55%).
 
-*What it confuses.* It marked 28 of 35 Nigerian account notices ("debited", "balance") as spam. They
-are full of amounts and long numbers, which meant spam in the training data.
+*What it confuses.* It marked 28 of 35 Nigerian account notices ("debited", "balance") as spam. Words with
+digits, such as amounts and account numbers, made up half of the push towards spam in them. With those words
+removed, 6 of the 35 were marked. In the training data, such numbers were mostly a sign of spam.
 
 ## What follows from it
 

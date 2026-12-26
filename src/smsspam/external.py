@@ -18,6 +18,7 @@ from smsspam.baselines import DigitOrLinkRule, KeywordRule
 from smsspam.calibrate import CALIBRATION_FILE, calibration_check
 from smsspam.check_file import share_flagged
 from smsspam.dedup import best_similarity, deduplicate
+from smsspam.explain import word_contributions
 from smsspam.external_sources import load_compilation, load_inbox
 from smsspam.extras import load_extras
 from smsspam.load import load_messages, write_json
@@ -135,6 +136,25 @@ def _kind(text: str) -> str:
     return next((name for name, pattern in KINDS.items() if pattern.search(text)), "anything else")
 
 
+def push_from_numbers(model: dict, texts: list[str]) -> dict:
+    """How much of the push towards spam comes from words with digits, over all messages."""
+    pipeline, threshold = model["pipeline"], model["threshold"]
+    pushes = [
+        (word, value)
+        for text in texts
+        for word, value in word_contributions(pipeline, text)
+        if value > 0
+    ]
+    numbers = sum(value for word, value in pushes if any(char.isdigit() for char in word))
+    without = [" ".join(w for w in text.split() if not re.search(r"\d", w)) for text in texts]
+    return {
+        "messages": len(texts),
+        "flagged": int((spam_scores(pipeline, texts) >= threshold).sum()),
+        "share_of_push_from_numbers": float(numbers / sum(value for _, value in pushes)),
+        "flagged_without_numbers": int((spam_scores(pipeline, without) >= threshold).sum()),
+    }
+
+
 def second_look(model: dict, data: pd.DataFrame) -> dict:
     """Not in the plan: added after the first score, to describe it. English messages only."""
     english = data[data["group"] == "english"]
@@ -146,12 +166,16 @@ def second_look(model: dict, data: pd.DataFrame) -> dict:
         columns=["spam", "unsure", "ham"], fill_value=0
     )
     flagged = english.assign(flag=distance >= 0, kind=english["text"].map(_kind))
+    notices = flagged[flagged["kind"] == "account notice"].groupby("source")["text"]
     return {
         "answers": {str(source): row.to_dict() for source, row in table.iterrows()},
         "kinds": [
             {"source": source, "kind": kind, **share_flagged(part["flag"].to_numpy())}
             for (source, kind), part in flagged.groupby(["source", "kind"])
         ],
+        "account_notices": {
+            str(source): push_from_numbers(model, texts.tolist()) for source, texts in notices
+        },
     }
 
 

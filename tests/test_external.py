@@ -1,7 +1,13 @@
 import pandas as pd
 import pytest
 
-from smsspam.external import language_group, report, second_look, without_known_messages
+from smsspam.external import (
+    language_group,
+    push_from_numbers,
+    report,
+    second_look,
+    without_known_messages,
+)
 
 
 @pytest.mark.parametrize(
@@ -78,3 +84,11 @@ def test_second_look_counts_the_answers_of_the_app_and_the_kinds_of_message(arti
     kinds = {(k["source"], k["kind"]): k["messages"] for k in result["kinds"]}
     assert kinds["one", "prize or bonus"] == 1
     assert kinds["two", "account notice"] == 1
+
+
+def test_push_from_numbers_is_the_share_of_spam_evidence_in_tokens_with_digits(artifact):
+    result = push_from_numbers(artifact, ["win a prize", "win £100"])
+    assert result["messages"] == 2
+    assert 0 < result["share_of_push_from_numbers"] < 1
+    assert result["flagged_without_numbers"] <= result["flagged"] == 2
+    assert push_from_numbers(artifact, ["win a prize"])["share_of_push_from_numbers"] == 0

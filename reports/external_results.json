@@ -1585,6 +1585,38 @@
           0.7410636272918975
         ]
       }
-    ]
+    ],
+    "account_notices": {
+      "authors_services": {
+        "messages": 8,
+        "flagged": 7,
+        "share_of_push_from_numbers": 0.08802517353643714,
+        "flagged_without_numbers": 4
+      },
+      "exais_people": {
+        "messages": 20,
+        "flagged": 0,
+        "share_of_push_from_numbers": 0.3255425542285444,
+        "flagged_without_numbers": 0
+      },
+      "exais_services": {
+        "messages": 35,
+        "flagged": 28,
+        "share_of_push_from_numbers": 0.5013207983122676,
+        "flagged_without_numbers": 6
+      },
+      "gateway": {
+        "messages": 7,
+        "flagged": 4,
+        "share_of_push_from_numbers": 0.3995772626769844,
+        "flagged_without_numbers": 0
+      },
+      "inbox_ads": {
+        "messages": 13,
+        "flagged": 10,
+        "share_of_push_from_numbers": 0.21826012069334913,
+        "flagged_without_numbers": 5
+      }
+    }
   }
 }

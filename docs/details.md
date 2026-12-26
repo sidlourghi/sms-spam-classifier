@@ -386,8 +386,8 @@ English model. Those of the other languages are above.
 
 - **Old data.** The corpus dates from 2011 or earlier. Modern scams (links,
   parcel and bank messages, two-factor code theft) are largely absent. On newer messages the
-  model caught only about [55% of the spam](new_data_test.md#results) and marked 40% of
-  automatic notices.
+  model caught only about [55% of the spam](new_data_test.md#results) and marked 40% to 83% of
+  the messages from banks, shops and other services.
 - **Not Algerian.** No model here was tested on **Algerian SMS**. The Arabic data is
   Egyptian, the French data comes from France and public scam reports, and mixed
   Arabic, French and Darija messages were not tested.
