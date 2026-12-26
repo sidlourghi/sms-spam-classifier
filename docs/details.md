@@ -12,6 +12,7 @@ limits. The [model card](../MODEL_CARD.md) is a one-page summary of the models.
 - [French, Arabic and Darija](#french-arabic-and-darija)
 - [The app](#the-app)
 - [Limitations](#limitations)
+- [Test on newer messages](new_data_test.md)
 - [Rebuild everything](#rebuild-everything)
 
 ## Results (English)
@@ -337,6 +338,9 @@ are unchanged. On the 733 validation messages:
 | 50% to 90% | 7 | 73% | 5 (71%) |
 | 90% or more | 57 | 98% | 57 (100%) |
 
+**These figures hold only for messages like the training data.** On newer ones the chance is
+far [too confident](new_data_test.md#results).
+
 The mean squared error (Brier score) is 0.010, against 0.084 when always answering with the
 average share of spam. Few messages fall in the middle groups, so those rows are rough.
 
@@ -381,7 +385,9 @@ The points below, and the word, error and evasion analyses above, are about the
 English model. Those of the other languages are above.
 
 - **Old data.** The corpus dates from 2011 or earlier. Modern scams (links,
-  parcel and bank messages, two-factor code theft) are largely absent.
+  parcel and bank messages, two-factor code theft) are largely absent. On newer messages the
+  model caught only about [55% of the spam](new_data_test.md#results) and marked 40% of
+  automatic notices.
 - **Not Algerian.** No model here was tested on **Algerian SMS**. The Arabic data is
   Egyptian, the French data comes from France and public scam reports, and mixed
   Arabic, French and Darija messages were not tested.
@@ -428,6 +434,7 @@ python -m smsspam.router          # language detection, needed by the app
 python -m smsspam.unsure          # how close to the threshold counts as unsure
 python -m smsspam.calibrate       # chance of spam, English
 python -m smsspam.rejoin_check    # effect of rejoining split words
+python -m smsspam.external        # test on newer messages
 ```
 
 Rerunning `evaluate` repeats the same frozen evaluation; do not use it to make choices. The

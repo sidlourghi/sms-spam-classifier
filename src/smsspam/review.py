@@ -23,8 +23,14 @@ from smsspam.router import ROUTER_FILE, is_arabic, route
 from smsspam.unsure import load_margins
 
 AUTO = "auto"
-# The counts come from service_check.py (reports/fr/service_check.json).
+# The counts come from service_check.py (reports/fr/service_check.json) and, for English,
+# from external.py (reports/external_results.json).
 NOTICES = {
+    "en": (
+        "The English model learnt from messages sent in 2011 or earlier. In a test on newer "
+        "spam it caught only 55%, and it often gives genuine bank, shop and operator messages "
+        "a high chance of spam."
+    ),
     "fr": (
         "Check French results yourself: genuine bank, delivery and code messages are often "
         "marked as spam (8 of 10 invented examples were), because the training data had "
@@ -102,7 +108,7 @@ def notices(languages: set[str]) -> list[str]:
     """Known limits of the models that were used, given the names in the results."""
     if any(name.startswith("Darija (") for name in languages):
         return [NOTICES["darija"]]
-    return [NOTICES[code] for code in ("fr", "ar") if LANGUAGES[code].name in languages]
+    return [NOTICES[code] for code in ("en", "fr", "ar") if LANGUAGES[code].name in languages]
 
 
 def _language_name(code: str, choice: str) -> str:

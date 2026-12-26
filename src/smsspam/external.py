@@ -25,6 +25,7 @@ from smsspam.model import load_model, spam_chance
 from smsspam.pipelines import spam_scores
 from smsspam.rejoin import rejoin
 from smsspam.rejoin_check import disguised
+from smsspam.unsure import load_margins
 
 # Common English words that are rare in Spanish, French, Italian, German, Dutch and Filipino.
 ENGLISH_WORDS = frozenset(
@@ -39,6 +40,11 @@ FILIPINO_WORDS = frozenset(
     | {"natin", "siya", "sila", "wala", "mag", "ba", "pa"}
 )
 _WORD = re.compile(r"[a-z]+")
+# Used only to describe the results after the test. The first kind that matches counts.
+KINDS = {
+    "account notice": re.compile(r"(?i)\bacct?\b|debited|credited|\bbal(?:ance)?\b"),
+    "prize or bonus": re.compile(r"(?i)\b(?:free|bonus|win|won|prize|claim)\b"),
+}
 # Each disguise means scoring every message again, so a sample is enough.
 DISGUISE_SAMPLE = 1000
 
@@ -125,12 +131,41 @@ def report(model: dict, data: pd.DataFrame) -> dict:
     }
 
 
+def _kind(text: str) -> str:
+    return next((name for name, pattern in KINDS.items() if pattern.search(text)), "anything else")
+
+
+def second_look(model: dict, data: pd.DataFrame) -> dict:
+    """Not in the plan: added after the first score, to describe it. English messages only."""
+    english = data[data["group"] == "english"]
+    scores = spam_scores(model["pipeline"], [rejoin(text) for text in english["text"]])
+    distance = scores - model["threshold"]
+    is_unsure = np.abs(distance) <= model["margin"]
+    answers = np.where(is_unsure, "unsure", np.where(distance >= 0, "spam", "ham"))
+    table = pd.crosstab(english["source"], answers).reindex(
+        columns=["spam", "unsure", "ham"], fill_value=0
+    )
+    flagged = english.assign(flag=distance >= 0, kind=english["text"].map(_kind))
+    return {
+        "answers": {str(source): row.to_dict() for source, row in table.iterrows()},
+        "kinds": [
+            {"source": source, "kind": kind, **share_flagged(part["flag"].to_numpy())}
+            for (source, kind), part in flagged.groupby(["source", "kind"])
+        ],
+    }
+
+
 def main() -> None:
     known = load_messages(config.RAW_FILE)["text"].tolist()
     data, steps = prepare(config.EXTERNAL_DIR, known)
     calibration = load_extras(config.MODELS_DIR, CALIBRATION_FILE)["en"]
-    model = {**load_model(config.MODEL_PATH), "calibration": calibration}
-    results = {"preparation": steps, **report(model, data)}
+    margin = load_margins(config.MODELS_DIR)["en"]
+    model = {**load_model(config.MODEL_PATH), "calibration": calibration, "margin": margin}
+    results = {
+        "preparation": steps,
+        **report(model, data),
+        "second_look": second_look(model, data),
+    }
     write_json(results, config.REPORTS_DIR / "external_results.json")
     print(json.dumps(results, indent=2))
 

@@ -48,6 +48,7 @@ def test_untested_notice_is_shown_only_when_another_model_stands_in():
     assert notices({"Darija (French model)"}) == [NOTICES["darija"]]
     assert notices({"Darija"}) == []
     assert notices({"French", "Arabic", ""}) == [NOTICES["fr"], NOTICES["ar"]]
+    assert notices({"English"}) == [NOTICES["en"]]
 
 
 def test_missing_language_model_names_the_right_command(tmp_path, artifact):

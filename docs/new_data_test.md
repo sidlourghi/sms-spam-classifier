@@ -1,8 +1,11 @@
-# Test on newer messages: the plan
+# Test on newer messages
 
-Written and committed **before** any of these messages was downloaded or scored. The section
-[Changes after reading the data](#changes-after-reading-the-data) was added after the download, and
-also before the first score.
+**Result: the English model catches about 55% of newer spam, against 90% on its own test set, and
+marks 40% of automatic notices as spam.** See [Results](#results).
+
+The plan was written and committed **before** any of these messages was downloaded or scored. The
+section [Changes after reading the data](#changes-after-reading-the-data) was added after the
+download, and also before the first score. The Git history shows this order.
 
 ## Question
 
@@ -24,7 +27,7 @@ For comparison: the keyword rule, and the rule "spam if it has a digit or a link
 Both sets state the licence CC BY 4.0.
 
 **1. One person's inbox, 2022 to 2026.** [Spam and marketing SMS](https://github.com/scottleechua/data/tree/ad50c348c53f738645f78ee8baa8be5082a1de91/spam-and-marketing-sms),
-S. Leechua, Philippines, 8,895 messages, all received on one phone. The training data does not
+Scott Lee Chua, Philippines, 8,895 messages, all received on one phone. The training data does not
 have this advantage: its spam and ham come from different places.
 
 The weak point is the ham. The author removed the text of personal messages, codes and notices, so
@@ -127,3 +130,76 @@ and what changed:
 | `exais_services` | ham, with adverts | 1,056 | 454 | 371 |
 | `authors_services` | ham, with adverts | 367 | 136 | 132 |
 | `inbox_ads` | adverts, neither | 1,018 | 642 | 547 |
+
+## Results
+
+Scored once, on 26 December 2026. English messages, with the finished model:
+
+| Messages | Marked as spam | Share | 95% interval |
+|---|---|---|---|
+| **Spam** in one inbox, 2022 to 2026 | 155 of 282 | **55%** | 49% to 61% |
+| **Scams** from SMS gateways, 2022 to 2023 | 229 of 406 | **56%** | 52% to 61% |
+| **Ham:** people, Nigeria, about 2014 | 40 of 981 | **4%** | 3% to 6% |
+| **Ham:** banks, operators and services, Nigeria | 149 of 371 | **40%** | 35% to 45% |
+| **Ham:** shops, operators and services, Lithuania | 109 of 132 | **83%** | 75% to 88% |
+| Ham: government announcements in the inbox | 4 of 11 | 36% | 15% to 65% |
+| Adverts of known companies in the inbox | 332 of 547 | 61% | 57% to 65% |
+
+On its own test set the model caught 60 of 67 spam messages (90%) and marked 0 of 666 ham messages.
+Both parts of the expectation were right: fewer scams caught, and more false alarms on notices than on
+personal messages. The size of the drop is the important result.
+
+**Compared with the two rules** (share marked as spam):
+
+| Messages | Model | Keyword rule | Digit or link |
+|---|---|---|---|
+| Spam in the inbox | 55% | 41% | 95% |
+| Scams from gateways | 56% | 12% | 100% |
+| Ham: people, Nigeria | 4% | 3% | 45% |
+| Ham: services, Nigeria | 40% | 11% | 84% |
+
+The model separates spam from ham better than either rule, but no longer well.
+
+**Split words.** Rejoining also works on messages it was not designed on. With `F.R.E.E` in every word,
+spam caught goes from 1 back to 147 of 282 in the inbox, and from 3 to 207 of 406 for the scams. It adds
+no false alarm. Uneven gaps still defeat it (3 of 282 and 2 of 406).
+
+**The chance of spam is far too confident here.** In the compilation, 266 messages were given a chance
+of 90% or more, and only 89 of them (33%) were spam. Its error (Brier score) is 0.187, worse than always
+answering with the average (0.169). In the inbox nearly every message is spam, so that comparison
+means little.
+
+**Other languages.** Of 172 spam messages in Filipino, 20 (12%) were caught. The model should not be used
+on them. All results are in [`external_results.json`](../reports/external_results.json).
+
+### A second look
+
+This part was **not planned**. It was added after the first score, to understand it, and changes nothing.
+
+*What the app would answer.* The app says "unsure" when the score is near the threshold. On its own
+validation messages that is 2% of them. Here it is far more often:
+
+| Messages | Spam | Unsure | Ham |
+|---|---|---|---|
+| Spam in the inbox (282) | 61 | 182 | 39 |
+| Scams from gateways (406) | 68 | 309 | 29 |
+| Ham: people, Nigeria (981) | 14 | 100 | 867 |
+| Ham: services, Nigeria (371) | 65 | 185 | 121 |
+
+So most newer spam is not called safe: the app wrongly says "ham" for 14% and 7% of it. A sudden rise
+in "unsure" answers is also a sign that the messages no longer look like the training data.
+
+*What it recognises.* In the inbox it caught 68% of the spam with words such as *free*, *bonus* or
+*claim*, and 31% of the rest. It recognises the vocabulary of 2011 adverts much better than anything
+newer.
+
+*What it confuses.* It marked 28 of 35 Nigerian account notices ("debited", "balance") as spam. They
+are full of amounts and long numbers, which meant spam in the training data.
+
+## What follows from it
+
+- The test set score (recall 0.896) describes messages like the training data. It should not be read as
+  performance on today's messages.
+- The app now says this under every English result.
+- The model was not changed. Doing better needs training on recent spam **and** recent genuine notices, and
+  then new messages for the test: these have been used.

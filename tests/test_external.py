@@ -1,7 +1,7 @@
 import pandas as pd
 import pytest
 
-from smsspam.external import language_group, report, without_known_messages
+from smsspam.external import language_group, report, second_look, without_known_messages
 
 
 @pytest.mark.parametrize(
@@ -61,3 +61,20 @@ def test_report_scores_each_source_and_class_with_every_method(artifact):
     # By collection: a source with only spam or only ham says nothing about chances.
     groups = result["chances"]["both"]["groups"]
     assert (sum(g["messages"] for g in groups), sum(g["spam"] for g in groups)) == (4, 2)
+
+
+def test_second_look_counts_the_answers_of_the_app_and_the_kinds_of_message(artifact):
+    data = pd.DataFrame(
+        {
+            "text": ["claim your free prize", "pay the fee here", "your account was debited"],
+            "label": ["spam", "spam", "ham"],
+            "source": ["one", "one", "two"],
+            "group": ["english"] * 3,
+        }
+    )
+    result = second_look({**artifact, "margin": 0.0}, data)
+    assert sum(result["answers"]["one"].values()) == 2
+    assert result["answers"]["one"]["unsure"] == 0
+    kinds = {(k["source"], k["kind"]): k["messages"] for k in result["kinds"]}
+    assert kinds["one", "prize or bonus"] == 1
+    assert kinds["two", "account notice"] == 1

@@ -1,0 +1,1590 @@
+{
+  "preparation": [
+    {
+      "source": "authors_services",
+      "messages": 367,
+      "distinct": 136,
+      "english": 132,
+      "filipino": 1,
+      "other": 3
+    },
+    {
+      "source": "exais_people",
+      "messages": 1833,
+      "distinct": 1426,
+      "english": 981,
+      "filipino": 10,
+      "other": 435
+    },
+    {
+      "source": "exais_services",
+      "messages": 1056,
+      "distinct": 454,
+      "english": 371,
+      "filipino": 2,
+      "other": 81
+    },
+    {
+      "source": "gateway",
+      "messages": 12927,
+      "distinct": 543,
+      "english": 406,
+      "filipino": 18,
+      "other": 119
+    },
+    {
+      "source": "inbox_ads",
+      "messages": 1018,
+      "distinct": 642,
+      "english": 547,
+      "filipino": 61,
+      "other": 34
+    },
+    {
+      "source": "inbox_gov",
+      "messages": 148,
+      "distinct": 48,
+      "english": 11,
+      "filipino": 36,
+      "other": 1
+    },
+    {
+      "source": "inbox_spam",
+      "messages": 829,
+      "distinct": 495,
+      "english": 282,
+      "filipino": 172,
+      "other": 41
+    }
+  ],
+  "rows": [
+    {
+      "source": "authors_services",
+      "group": "english",
+      "label": "ham",
+      "method": "model",
+      "messages": 132,
+      "flagged": 109,
+      "share": 0.8257575757575758,
+      "ci95": [
+        0.7520947741728428,
+        0.8809955310061304
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "english",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 132,
+      "flagged": 109,
+      "share": 0.8257575757575758,
+      "ci95": [
+        0.7520947741728428,
+        0.8809955310061304
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "english",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 132,
+      "flagged": 33,
+      "share": 0.25,
+      "ci95": [
+        0.18390932483488898,
+        0.33023067351613156
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "english",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 132,
+      "flagged": 132,
+      "share": 1.0,
+      "ci95": [
+        0.9717200032979587,
+        1.0
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model",
+      "messages": 1,
+      "flagged": 1,
+      "share": 1.0,
+      "ci95": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 1,
+      "flagged": 1,
+      "share": 1.0,
+      "ci95": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 1,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.7934567085261071
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 1,
+      "flagged": 1,
+      "share": 1.0,
+      "ci95": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "other",
+      "label": "ham",
+      "method": "model",
+      "messages": 3,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.5615060804490177
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "other",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 3,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.5615060804490177
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "other",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 3,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.5615060804490177
+      ]
+    },
+    {
+      "source": "authors_services",
+      "group": "other",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 3,
+      "flagged": 3,
+      "share": 1.0,
+      "ci95": [
+        0.43849391955098227,
+        1.0
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "english",
+      "label": "ham",
+      "method": "model",
+      "messages": 981,
+      "flagged": 40,
+      "share": 0.040774719673802244,
+      "ci95": [
+        0.03008506095898795,
+        0.05504700494886972
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "english",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 981,
+      "flagged": 40,
+      "share": 0.040774719673802244,
+      "ci95": [
+        0.03008506095898795,
+        0.05504700494886972
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "english",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 981,
+      "flagged": 26,
+      "share": 0.026503567787971458,
+      "ci95": [
+        0.018149835977759154,
+        0.038551261944993094
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "english",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 981,
+      "flagged": 440,
+      "share": 0.44852191641182465,
+      "ci95": [
+        0.41766011040388523,
+        0.4797853265069844
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model",
+      "messages": 10,
+      "flagged": 2,
+      "share": 0.2,
+      "ci95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 10,
+      "flagged": 2,
+      "share": 0.2,
+      "ci95": [
+        0.056680947980693314,
+        0.5098431532792765
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "filipino",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 10,
+      "flagged": 1,
+      "share": 0.1,
+      "ci95": [
+        0.01787574951572113,
+        0.4041563854975721
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "filipino",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 10,
+      "flagged": 7,
+      "share": 0.7,
+      "ci95": [
+        0.39677321997956516,
+        0.892210712513788
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "other",
+      "label": "ham",
+      "method": "model",
+      "messages": 435,
+      "flagged": 24,
+      "share": 0.05517241379310345,
+      "ci95": [
+        0.037352522530362905,
+        0.08078030717402244
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "other",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 435,
+      "flagged": 24,
+      "share": 0.05517241379310345,
+      "ci95": [
+        0.037352522530362905,
+        0.08078030717402244
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "other",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 435,
+      "flagged": 9,
+      "share": 0.020689655172413793,
+      "ci95": [
+        0.010922195233694074,
+        0.03884883832374442
+      ]
+    },
+    {
+      "source": "exais_people",
+      "group": "other",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 435,
+      "flagged": 246,
+      "share": 0.5655172413793104,
+      "ci95": [
+        0.5185622286127834,
+        0.6113251840664157
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "english",
+      "label": "ham",
+      "method": "model",
+      "messages": 371,
+      "flagged": 149,
+      "share": 0.40161725067385445,
+      "ci95": [
+        0.3529871664130489,
+        0.4522639049728379
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "english",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 371,
+      "flagged": 149,
+      "share": 0.40161725067385445,
+      "ci95": [
+        0.3529871664130489,
+        0.4522639049728379
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "english",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 371,
+      "flagged": 41,
+      "share": 0.1105121293800539,
+      "ci95": [
+        0.08251379650619686,
+        0.14649386966532735
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "english",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 371,
+      "flagged": 312,
+      "share": 0.8409703504043127,
+      "ci95": [
+        0.8002891853315514,
+        0.8746625809611975
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model",
+      "messages": 2,
+      "flagged": 1,
+      "share": 0.5,
+      "ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 2,
+      "flagged": 1,
+      "share": 0.5,
+      "ci95": [
+        0.09452865480086614,
+        0.9054713451991339
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 2,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.6576280471103807
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "filipino",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 2,
+      "flagged": 2,
+      "share": 1.0,
+      "ci95": [
+        0.34237195288961925,
+        1.0
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "other",
+      "label": "ham",
+      "method": "model",
+      "messages": 81,
+      "flagged": 23,
+      "share": 0.2839506172839506,
+      "ci95": [
+        0.19728595019327255,
+        0.3901805756619682
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "other",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 81,
+      "flagged": 23,
+      "share": 0.2839506172839506,
+      "ci95": [
+        0.19728595019327255,
+        0.3901805756619682
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "other",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 81,
+      "flagged": 2,
+      "share": 0.024691358024691357,
+      "ci95": [
+        0.0067974449101870366,
+        0.08562891197134277
+      ]
+    },
+    {
+      "source": "exais_services",
+      "group": "other",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 81,
+      "flagged": 75,
+      "share": 0.9259259259259259,
+      "ci95": [
+        0.8476694394931942,
+        0.965610838106474
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "english",
+      "label": "spam",
+      "method": "model",
+      "messages": 406,
+      "flagged": 227,
+      "share": 0.5591133004926109,
+      "ci95": [
+        0.5104874169832438,
+        0.6066310014496337
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "english",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 406,
+      "flagged": 229,
+      "share": 0.5640394088669951,
+      "ci95": [
+        0.5154259782141182,
+        0.6114523084214991
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "english",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 406,
+      "flagged": 49,
+      "share": 0.1206896551724138,
+      "ci95": [
+        0.0925058532743438,
+        0.1559842951146924
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "english",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 406,
+      "flagged": 405,
+      "share": 0.9975369458128078,
+      "ci95": [
+        0.9861815992279661,
+        0.9995650892487529
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "filipino",
+      "label": "spam",
+      "method": "model",
+      "messages": 18,
+      "flagged": 13,
+      "share": 0.7222222222222222,
+      "ci95": [
+        0.49126922453805477,
+        0.8750043085364452
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "filipino",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 18,
+      "flagged": 13,
+      "share": 0.7222222222222222,
+      "ci95": [
+        0.49126922453805477,
+        0.8750043085364452
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "filipino",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 18,
+      "flagged": 7,
+      "share": 0.3888888888888889,
+      "ci95": [
+        0.20304991926931162,
+        0.6138133141934384
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "filipino",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 18,
+      "flagged": 18,
+      "share": 1.0,
+      "ci95": [
+        0.8241154494176252,
+        1.0
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "other",
+      "label": "spam",
+      "method": "model",
+      "messages": 119,
+      "flagged": 55,
+      "share": 0.46218487394957986,
+      "ci95": [
+        0.3751921938244886,
+        0.5515427233371244
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "other",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 119,
+      "flagged": 55,
+      "share": 0.46218487394957986,
+      "ci95": [
+        0.3751921938244886,
+        0.5515427233371244
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "other",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 119,
+      "flagged": 17,
+      "share": 0.14285714285714285,
+      "ci95": [
+        0.09114464131567314,
+        0.2169073540995608
+      ]
+    },
+    {
+      "source": "gateway",
+      "group": "other",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 119,
+      "flagged": 118,
+      "share": 0.9915966386554622,
+      "ci95": [
+        0.9539309817174007,
+        0.9985150951816306
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "english",
+      "label": "ads",
+      "method": "model",
+      "messages": 547,
+      "flagged": 332,
+      "share": 0.6069469835466179,
+      "ci95": [
+        0.5654052549715598,
+        0.6469970036813815
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "english",
+      "label": "ads",
+      "method": "model_with_rejoin",
+      "messages": 547,
+      "flagged": 332,
+      "share": 0.6069469835466179,
+      "ci95": [
+        0.5654052549715598,
+        0.6469970036813815
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "english",
+      "label": "ads",
+      "method": "keyword_rule",
+      "messages": 547,
+      "flagged": 78,
+      "share": 0.1425959780621572,
+      "ci95": [
+        0.11578192382845015,
+        0.1743951434083017
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "english",
+      "label": "ads",
+      "method": "digit_or_link_rule",
+      "messages": 547,
+      "flagged": 476,
+      "share": 0.870201096892139,
+      "ci95": [
+        0.8394343101681956,
+        0.8958042774766011
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "filipino",
+      "label": "ads",
+      "method": "model",
+      "messages": 61,
+      "flagged": 4,
+      "share": 0.06557377049180328,
+      "ci95": [
+        0.02579328695767287,
+        0.15683021400467229
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "filipino",
+      "label": "ads",
+      "method": "model_with_rejoin",
+      "messages": 61,
+      "flagged": 4,
+      "share": 0.06557377049180328,
+      "ci95": [
+        0.02579328695767287,
+        0.15683021400467229
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "filipino",
+      "label": "ads",
+      "method": "keyword_rule",
+      "messages": 61,
+      "flagged": 6,
+      "share": 0.09836065573770492,
+      "ci95": [
+        0.045863951367309724,
+        0.1984483419752358
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "filipino",
+      "label": "ads",
+      "method": "digit_or_link_rule",
+      "messages": 61,
+      "flagged": 36,
+      "share": 0.5901639344262295,
+      "ci95": [
+        0.46499566253828867,
+        0.7046485165072622
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "other",
+      "label": "ads",
+      "method": "model",
+      "messages": 34,
+      "flagged": 19,
+      "share": 0.5588235294117647,
+      "ci95": [
+        0.3945361778918369,
+        0.7111675978470325
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "other",
+      "label": "ads",
+      "method": "model_with_rejoin",
+      "messages": 34,
+      "flagged": 19,
+      "share": 0.5588235294117647,
+      "ci95": [
+        0.3945361778918369,
+        0.7111675978470325
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "other",
+      "label": "ads",
+      "method": "keyword_rule",
+      "messages": 34,
+      "flagged": 2,
+      "share": 0.058823529411764705,
+      "ci95": [
+        0.016282313063842452,
+        0.1909393688946371
+      ]
+    },
+    {
+      "source": "inbox_ads",
+      "group": "other",
+      "label": "ads",
+      "method": "digit_or_link_rule",
+      "messages": 34,
+      "flagged": 33,
+      "share": 0.9705882352941176,
+      "ci95": [
+        0.8508409778365519,
+        0.9947892280744034
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "english",
+      "label": "ham",
+      "method": "model",
+      "messages": 11,
+      "flagged": 4,
+      "share": 0.36363636363636365,
+      "ci95": [
+        0.15166223614131383,
+        0.6462032231083628
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "english",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 11,
+      "flagged": 4,
+      "share": 0.36363636363636365,
+      "ci95": [
+        0.15166223614131383,
+        0.6462032231083628
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "english",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 11,
+      "flagged": 1,
+      "share": 0.09090909090909091,
+      "ci95": [
+        0.01623175226282597,
+        0.3773646254862038
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "english",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 11,
+      "flagged": 3,
+      "share": 0.2727272727272727,
+      "ci95": [
+        0.09745880573921467,
+        0.5656502930102463
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model",
+      "messages": 36,
+      "flagged": 3,
+      "share": 0.08333333333333333,
+      "ci95": [
+        0.0287480892712918,
+        0.21827010276918848
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "filipino",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 36,
+      "flagged": 3,
+      "share": 0.08333333333333333,
+      "ci95": [
+        0.0287480892712918,
+        0.21827010276918848
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "filipino",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 36,
+      "flagged": 4,
+      "share": 0.1111111111111111,
+      "ci95": [
+        0.04406568908741834,
+        0.2531512901503632
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "filipino",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 36,
+      "flagged": 21,
+      "share": 0.5833333333333334,
+      "ci95": [
+        0.4219996966427768,
+        0.7285966649491271
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "other",
+      "label": "ham",
+      "method": "model",
+      "messages": 1,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.7934567085261071
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "other",
+      "label": "ham",
+      "method": "model_with_rejoin",
+      "messages": 1,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.7934567085261071
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "other",
+      "label": "ham",
+      "method": "keyword_rule",
+      "messages": 1,
+      "flagged": 0,
+      "share": 0.0,
+      "ci95": [
+        0.0,
+        0.7934567085261071
+      ]
+    },
+    {
+      "source": "inbox_gov",
+      "group": "other",
+      "label": "ham",
+      "method": "digit_or_link_rule",
+      "messages": 1,
+      "flagged": 1,
+      "share": 1.0,
+      "ci95": [
+        0.20654329147389294,
+        1.0
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "english",
+      "label": "spam",
+      "method": "model",
+      "messages": 282,
+      "flagged": 155,
+      "share": 0.549645390070922,
+      "ci95": [
+        0.49129608220685866,
+        0.6066602684432916
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "english",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 282,
+      "flagged": 155,
+      "share": 0.549645390070922,
+      "ci95": [
+        0.49129608220685866,
+        0.6066602684432916
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "english",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 282,
+      "flagged": 115,
+      "share": 0.4078014184397163,
+      "ci95": [
+        0.35205637796630507,
+        0.46602468511198725
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "english",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 282,
+      "flagged": 267,
+      "share": 0.9468085106382979,
+      "ci95": [
+        0.9141032595310646,
+        0.9675038963202879
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "filipino",
+      "label": "spam",
+      "method": "model",
+      "messages": 172,
+      "flagged": 20,
+      "share": 0.11627906976744186,
+      "ci95": [
+        0.0765453635778208,
+        0.1727790283749367
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "filipino",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 172,
+      "flagged": 20,
+      "share": 0.11627906976744186,
+      "ci95": [
+        0.0765453635778208,
+        0.1727790283749367
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "filipino",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 172,
+      "flagged": 35,
+      "share": 0.20348837209302326,
+      "ci95": [
+        0.15010863889106016,
+        0.2698238457997069
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "filipino",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 172,
+      "flagged": 169,
+      "share": 0.9825581395348837,
+      "ci95": [
+        0.9499805810616083,
+        0.9940508654220451
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "other",
+      "label": "spam",
+      "method": "model",
+      "messages": 41,
+      "flagged": 22,
+      "share": 0.5365853658536586,
+      "ci95": [
+        0.38746215345974366,
+        0.6794400088181413
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "other",
+      "label": "spam",
+      "method": "model_with_rejoin",
+      "messages": 41,
+      "flagged": 22,
+      "share": 0.5365853658536586,
+      "ci95": [
+        0.38746215345974366,
+        0.6794400088181413
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "other",
+      "label": "spam",
+      "method": "keyword_rule",
+      "messages": 41,
+      "flagged": 15,
+      "share": 0.36585365853658536,
+      "ci95": [
+        0.23589630416936816,
+        0.5187957674783876
+      ]
+    },
+    {
+      "source": "inbox_spam",
+      "group": "other",
+      "label": "spam",
+      "method": "digit_or_link_rule",
+      "messages": 41,
+      "flagged": 38,
+      "share": 0.926829268292683,
+      "ci95": [
+        0.8057225998278872,
+        0.9748026267474359
+      ]
+    }
+  ],
+  "disguised_spam": {
+    "gateway": {
+      "spam_messages": 406,
+      "not_disguised": {
+        "before": 227,
+        "after": 229
+      },
+      "leetspeak": {
+        "trigger_words": {
+          "before": 212,
+          "after": 214
+        },
+        "all_words": {
+          "before": 239,
+          "after": 240
+        }
+      },
+      "spaced_letters": {
+        "trigger_words": {
+          "before": 206,
+          "after": 229
+        },
+        "all_words": {
+          "before": 2,
+          "after": 187
+        }
+      },
+      "added_punctuation": {
+        "trigger_words": {
+          "before": 203,
+          "after": 229
+        },
+        "all_words": {
+          "before": 3,
+          "after": 207
+        }
+      },
+      "split_in_half": {
+        "trigger_words": {
+          "before": 212,
+          "after": 214
+        },
+        "all_words": {
+          "before": 42,
+          "after": 42
+        }
+      },
+      "uneven_gaps": {
+        "trigger_words": {
+          "before": 204,
+          "after": 206
+        },
+        "all_words": {
+          "before": 2,
+          "after": 2
+        }
+      }
+    },
+    "inbox_spam": {
+      "spam_messages": 282,
+      "not_disguised": {
+        "before": 155,
+        "after": 155
+      },
+      "leetspeak": {
+        "trigger_words": {
+          "before": 118,
+          "after": 118
+        },
+        "all_words": {
+          "before": 147,
+          "after": 147
+        }
+      },
+      "spaced_letters": {
+        "trigger_words": {
+          "before": 100,
+          "after": 155
+        },
+        "all_words": {
+          "before": 1,
+          "after": 129
+        }
+      },
+      "added_punctuation": {
+        "trigger_words": {
+          "before": 95,
+          "after": 155
+        },
+        "all_words": {
+          "before": 1,
+          "after": 147
+        }
+      },
+      "split_in_half": {
+        "trigger_words": {
+          "before": 117,
+          "after": 117
+        },
+        "all_words": {
+          "before": 45,
+          "after": 45
+        }
+      },
+      "uneven_gaps": {
+        "trigger_words": {
+          "before": 104,
+          "after": 104
+        },
+        "all_words": {
+          "before": 1,
+          "after": 3
+        }
+      }
+    }
+  },
+  "chances": {
+    "compilation": {
+      "brier_score": 0.1871120210650564,
+      "brier_score_if_always_the_average": 0.1686694101508916,
+      "groups": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "messages": 963,
+          "mean_chance": 0.02016429939618473,
+          "spam": 22
+        },
+        {
+          "from": 0.1,
+          "to": 0.5,
+          "messages": 326,
+          "mean_chance": 0.26770241519527105,
+          "spam": 110
+        },
+        {
+          "from": 0.5,
+          "to": 0.9,
+          "messages": 335,
+          "mean_chance": 0.7104372166380661,
+          "spam": 185
+        },
+        {
+          "from": 0.9,
+          "to": 1.0,
+          "messages": 266,
+          "mean_chance": 0.9587260091196738,
+          "spam": 89
+        }
+      ]
+    },
+    "inbox": {
+      "brier_score": 0.2817443469236819,
+      "brier_score_if_always_the_average": 0.03613321063728175,
+      "groups": [
+        {
+          "from": 0.0,
+          "to": 0.1,
+          "messages": 32,
+          "mean_chance": 0.05765822801927603,
+          "spam": 28
+        },
+        {
+          "from": 0.1,
+          "to": 0.5,
+          "messages": 91,
+          "mean_chance": 0.2856979071173307,
+          "spam": 88
+        },
+        {
+          "from": 0.5,
+          "to": 0.9,
+          "messages": 98,
+          "mean_chance": 0.7378771672679207,
+          "spam": 95
+        },
+        {
+          "from": 0.9,
+          "to": 1.0,
+          "messages": 72,
+          "mean_chance": 0.957312853915622,
+          "spam": 71
+        }
+      ]
+    }
+  },
+  "second_look": {
+    "answers": {
+      "authors_services": {
+        "spam": 70,
+        "unsure": 61,
+        "ham": 1
+      },
+      "exais_people": {
+        "spam": 14,
+        "unsure": 100,
+        "ham": 867
+      },
+      "exais_services": {
+        "spam": 65,
+        "unsure": 185,
+        "ham": 121
+      },
+      "gateway": {
+        "spam": 68,
+        "unsure": 309,
+        "ham": 29
+      },
+      "inbox_ads": {
+        "spam": 130,
+        "unsure": 328,
+        "ham": 89
+      },
+      "inbox_gov": {
+        "spam": 1,
+        "unsure": 6,
+        "ham": 4
+      },
+      "inbox_spam": {
+        "spam": 61,
+        "unsure": 182,
+        "ham": 39
+      }
+    },
+    "kinds": [
+      {
+        "source": "authors_services",
+        "kind": "account notice",
+        "messages": 8,
+        "flagged": 7,
+        "share": 0.875,
+        "ci95": [
+          0.5291051942301386,
+          0.9775830911367038
+        ]
+      },
+      {
+        "source": "authors_services",
+        "kind": "anything else",
+        "messages": 103,
+        "flagged": 82,
+        "share": 0.7961165048543689,
+        "ci95": [
+          0.7083358989163941,
+          0.8626027616802274
+        ]
+      },
+      {
+        "source": "authors_services",
+        "kind": "prize or bonus",
+        "messages": 21,
+        "flagged": 20,
+        "share": 0.9523809523809523,
+        "ci95": [
+          0.7733018341376452,
+          0.9915442305280766
+        ]
+      },
+      {
+        "source": "exais_people",
+        "kind": "account notice",
+        "messages": 20,
+        "flagged": 0,
+        "share": 0.0,
+        "ci95": [
+          -1.3877787807814457e-17,
+          0.16113012549493322
+        ]
+      },
+      {
+        "source": "exais_people",
+        "kind": "anything else",
+        "messages": 934,
+        "flagged": 34,
+        "share": 0.03640256959314775,
+        "ci95": [
+          0.026165221288054062,
+          0.05043790657490275
+        ]
+      },
+      {
+        "source": "exais_people",
+        "kind": "prize or bonus",
+        "messages": 27,
+        "flagged": 6,
+        "share": 0.2222222222222222,
+        "ci95": [
+          0.10607095489408958,
+          0.4075729546307081
+        ]
+      },
+      {
+        "source": "exais_services",
+        "kind": "account notice",
+        "messages": 35,
+        "flagged": 28,
+        "share": 0.8,
+        "ci95": [
+          0.6410806339053748,
+          0.899576805540992
+        ]
+      },
+      {
+        "source": "exais_services",
+        "kind": "anything else",
+        "messages": 287,
+        "flagged": 81,
+        "share": 0.28222996515679444,
+        "ci95": [
+          0.23329891660088314,
+          0.3369138727662501
+        ]
+      },
+      {
+        "source": "exais_services",
+        "kind": "prize or bonus",
+        "messages": 49,
+        "flagged": 40,
+        "share": 0.8163265306122449,
+        "ci95": [
+          0.6864212843271743,
+          0.9002377116154164
+        ]
+      },
+      {
+        "source": "gateway",
+        "kind": "account notice",
+        "messages": 7,
+        "flagged": 4,
+        "share": 0.5714285714285714,
+        "ci95": [
+          0.2504542304090258,
+          0.8417830777373732
+        ]
+      },
+      {
+        "source": "gateway",
+        "kind": "anything else",
+        "messages": 379,
+        "flagged": 208,
+        "share": 0.5488126649076517,
+        "ci95": [
+          0.49847368075388776,
+          0.5981720338184052
+        ]
+      },
+      {
+        "source": "gateway",
+        "kind": "prize or bonus",
+        "messages": 20,
+        "flagged": 17,
+        "share": 0.85,
+        "ci95": [
+          0.6395767041130426,
+          0.9476322080405041
+        ]
+      },
+      {
+        "source": "inbox_ads",
+        "kind": "account notice",
+        "messages": 13,
+        "flagged": 10,
+        "share": 0.7692307692307693,
+        "ci95": [
+          0.49743126004873084,
+          0.918206209075343
+        ]
+      },
+      {
+        "source": "inbox_ads",
+        "kind": "anything else",
+        "messages": 438,
+        "flagged": 247,
+        "share": 0.5639269406392694,
+        "ci95": [
+          0.5171282127554129,
+          0.6096140405770032
+        ]
+      },
+      {
+        "source": "inbox_ads",
+        "kind": "prize or bonus",
+        "messages": 96,
+        "flagged": 75,
+        "share": 0.78125,
+        "ci95": [
+          0.6886190795275433,
+          0.8522376375122478
+        ]
+      },
+      {
+        "source": "inbox_gov",
+        "kind": "anything else",
+        "messages": 10,
+        "flagged": 4,
+        "share": 0.4,
+        "ci95": [
+          0.16817758120350967,
+          0.6873304525498135
+        ]
+      },
+      {
+        "source": "inbox_gov",
+        "kind": "prize or bonus",
+        "messages": 1,
+        "flagged": 0,
+        "share": 0.0,
+        "ci95": [
+          0.0,
+          0.7934567085261071
+        ]
+      },
+      {
+        "source": "inbox_spam",
+        "kind": "anything else",
+        "messages": 99,
+        "flagged": 31,
+        "share": 0.31313131313131315,
+        "ci95": [
+          0.23020651977353207,
+          0.41001689176421147
+        ]
+      },
+      {
+        "source": "inbox_spam",
+        "kind": "prize or bonus",
+        "messages": 183,
+        "flagged": 124,
+        "share": 0.6775956284153005,
+        "ci95": [
+          0.6068246374200296,
+          0.7410636272918975
+        ]
+      }
+    ]
+  }
+}

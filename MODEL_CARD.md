@@ -34,6 +34,20 @@ Validation figures (precision 0.984, recall 0.912, PR-AUC 0.955) were used to ma
 choices and are therefore optimistic. The gap in PR-AUC between validation and
 test shows how much these small sets vary.
 
+## Performance on newer messages
+
+The finished model, on messages from other collections ([plan and results](docs/new_data_test.md)):
+
+| English messages | Marked as spam |
+|---|---|
+| Spam in one inbox, 2022 to 2026 | 55% of 282 (95% CI 49-61%) |
+| Scams from SMS gateways, 2022 to 2023 | 56% of 406 (95% CI 52-61%) |
+| Personal messages, Nigeria, about 2014 | 4% of 981 (95% CI 3-6%) |
+| Bank, operator and service messages, Nigeria | 40% of 371 (95% CI 35-45%) |
+
+The chance of spam is too high on such messages: in one collection, only 33% of the messages given 90%
+or more were spam.
+
 ## Choice of model
 
 Overrides a pre-set simplicity rule that picked Naive Bayes; see the
@@ -41,7 +55,9 @@ Overrides a pre-set simplicity rule that picked Naive Bayes; see the
 
 ## Weaknesses
 
+- **Does not carry over to recent messages:** see above.
 - Misses spam that has no phone number or price, or reads like a personal message.
+- Takes the amounts and numbers in genuine bank notices for signs of spam.
 - Splitting words (`F.R.E.E`) across a whole message cut spam caught from 60 to 27 of 67 on the
   test set. Rejoining them brings it from 23 back to 62 of 68 on validation spam. Uneven splits
   (`F.R E.E`) still work against the model: 28 of 68.

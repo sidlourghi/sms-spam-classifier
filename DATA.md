@@ -118,6 +118,28 @@ The same three passes, on the cleaned text that the model sees, with a threshold
 **0.65**. In sampled spam pairs from 0.65 to 0.75, most were one template reworded;
 below 0.65 many were different messages.
 
+## Newer English messages, for testing only
+
+These were never used for training or for any choice. How they were prepared, and what was found in
+them, is in [the test on newer messages](docs/new_data_test.md).
+
+**Spam and marketing SMS**, by Scott Lee Chua. Page:
+https://github.com/scottleechua/data/tree/main/spam-and-marketing-sms (version of 20 August 2026).
+Licence: CC BY 4.0. 8,895 messages received by one person in the Philippines since 2022. The author
+removed the text of private messages.
+
+**Dataset for smishing message classification**, Zenodo. Page: https://zenodo.org/records/25485809.
+Licence: CC BY 4.0. 25,852 messages compiled from several sets.
+
+> Liutkevičius, A., Janavičiūtė, A., Morkevicius, N. (2026). *Dataset for smishing message
+> classification*. Zenodo. https://doi.org/10.5281/zenodo.25485809
+
+Three of its sources were used: scams from SMS gateways (Nahapetyan et al., *On SMS Phishing Tactics and
+Infrastructure*, IEEE Symposium on Security and Privacy, 2024), the ExAIS_SMS set from Nigeria (Onashoga
+et al., 2015, https://doi.org/10.1080/19393555.2015.1078017), and messages of the authors themselves. The
+[page of ExAIS_SMS](https://github.com/AbayomiAlli/SMS-Spam-Dataset) states no licence, so its messages
+are only counted here and never quoted.
+
 ## Datasets not used
 
 - Machine translations of the English set: they are not real French or Arabic messages.

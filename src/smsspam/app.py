@@ -132,7 +132,7 @@ def show_score(reviewer: Reviewer, language: str, result: Prediction) -> None:
     st.metric("Chance of spam", f"{result.chance:.0%}")
     st.caption(
         f"Language: {language}. {describe_cutoffs(reviewer.models[code_of(language)])} "
-        "The chance is an estimate for messages like those the model was trained on."
+        "The chance is an estimate for old messages like those the model was trained on."
     )
 
 

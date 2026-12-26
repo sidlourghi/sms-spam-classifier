@@ -31,7 +31,26 @@ were fixed.
 The test set is small: the 95% intervals are 0.80 to 0.95 for recall and 0.94 to 1.00
 for precision.
 
-French and Arabic were added later, each with its own data, model and threshold:
+### On newer messages
+
+The data above dates from 2011 or earlier, so the finished model was tested again, without any
+change, on messages from other collections. The plan was committed before they were downloaded.
+
+| Messages | Marked as spam | 95% interval |
+|---|---|---|
+| Spam received by one person, 2022 to 2026 | 155 of 282 = **55%** | 49% to 61% |
+| Scams sent through SMS gateways, 2022 to 2023 | 229 of 406 = **56%** | 52% to 61% |
+| Personal messages, Nigeria, about 2014 | 40 of 981 = **4%** | 3% to 6% |
+| Bank, operator and service messages, Nigeria | 149 of 371 = **40%** | 35% to 45% |
+
+**The model does not carry over well to newer spam.** It learnt the prizes and premium numbers of
+2011, and misses almost half of the later casino, parcel and account scams. It also takes the
+amounts and numbers in a bank notice for signs of spam.
+[Plan, results and what went wrong](docs/new_data_test.md).
+
+### French and Arabic
+
+They were added later, each with its own data, model and threshold:
 
 | Test set | Precision | Recall | Note |
 |---|---|---|---|
@@ -53,9 +72,9 @@ The SVM beat logistic regression by only 2 validation messages. The
 
 ## Main limits
 
-- **Old data.** The English messages date from 2011 or earlier, before parcel, bank and code scams.
+- **Old data.** The English model catches only about 55% of newer spam, as shown above.
 - **Source and class are mixed up.** Ham and spam come from different places, so part of
-  what the models learn is style. Real performance is probably lower.
+  what the models learn is style. The French and Arabic scores are probably too high as well.
 - **Genuine notices.** The French model marked 8 of 10 invented bank, delivery and code
   notices as spam.
 - **Disguised words.** `F.R.E.E` in every word cut spam caught from 60 to 27 of 67. The app now
