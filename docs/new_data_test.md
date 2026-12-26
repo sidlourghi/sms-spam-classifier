@@ -22,8 +22,12 @@ For comparison: the keyword rule, and the rule "spam if it has a digit or a link
 Both sets state the licence CC BY 4.0.
 
 **1. One person's inbox, 2022 to 2026.** [Spam and marketing SMS](https://github.com/scottleechua/data/tree/ad50c348c53f738645f78ee8baa8be5082a1de91/spam-and-marketing-sms),
-S. Leechua, Philippines, 8,895 messages. Spam and genuine messages reached the same phone, so
-source and class are not mixed up as they are in the training data.
+S. Leechua, Philippines, 8,895 messages, all received on one phone. The training data does not
+have this advantage: its spam and ham come from different places.
+
+The weak point is the ham. The author removed the text of personal messages, codes and notices, so
+only government announcements are left. They are one narrow kind of ham, repeat often, and may be few
+after the preparation below.
 
 | Its category | Used as |
 |---|---|
@@ -49,9 +53,13 @@ never quoted.
 
 1. Repeats are removed as in the rest of the project (similarity of 0.75 or more).
 2. Messages similar to any of the 5,574 UCI messages are removed.
-3. Messages are grouped as *English*, *Filipino* or *unclear* by their common short words
+3. Messages are grouped as *English*, *Filipino* or *other* by their common short words
    (`external.language_group`). The model is only meant for English. The other groups are
-   reported, not hidden.
+   reported, not hidden. *Other* also holds short English messages without any of these words.
+   On scam reports with a known language, the rule accepts 95% of the English ones and at most 2%
+   of the Spanish, French, Dutch, German, Italian, Portuguese and Indonesian ones.
+4. About 30 random messages of each source and group are read, to check that the sources are what
+   they claim to be, and whether masked numbers or placeholders occur in one class only.
 
 Reading the files to write the loading code may show that a detail here must change. Any such
 change is committed, with its reason, before the first score.
@@ -63,7 +71,11 @@ change is committed, with its reason, before the first score.
 - The same for the two rules.
 - Spam caught when words are disguised, with and without rejoining, on at most 1,000 messages per
   source (seed 42).
-- The chance of spam against what happened, in four groups.
+- The chance of spam against what happened, in four groups, for each of the two collections. A
+  single source of the compilation holds only spam or only ham, so it cannot show this.
+
+The model is given the English messages directly. The app first detects the language and may send
+some of them to the French model; that step is not measured here.
 
 **Not** reported as a headline: precision, because the share of spam in these sets was decided by
 their authors and is far from a real inbox. For the same reason the chance of spam is not expected

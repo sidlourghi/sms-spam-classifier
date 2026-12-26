@@ -256,7 +256,8 @@ def show_votes() -> None:
         return
     st.dataframe(count_votes(votes), hide_index=True)
     st.caption(
-        "About 100 spam and 300 not spam in Darija would allow a first test of a Darija model."
+        "To test the app on Algerian messages, do not vote on them: it would learn from them. "
+        "See docs/collecting_messages.md."
     )
     version = config.LABELLED_FILE.stat().st_mtime_ns
     with st.form(f"votes_form_{version}", border=False):
