@@ -52,6 +52,20 @@ personal messages, but it cannot tell spam from messages sent by banks and shops
 bank notice look like spam to it.
 [Plan, results and what went wrong](docs/new_data_test.md).
 
+### Does retraining on newer messages fix it?
+
+**No, and an ordinary test would have hidden it.** I added 2,110 newer messages to the training data and
+measured the result in two ways:
+
+![Share of messages marked as spam by the current model, and by the retrained one when a source was and was not in its training data](reports/figures/seen_and_unseen.png)
+
+- With a random split (green), the retrained model looks excellent: 86% and 87% of newer spam caught.
+- On sources left out of its training (blue), it catches 42% and 22%, **less than before**.
+
+Each newer source holds only spam or only genuine messages, so the model learnt to recognise the source.
+The rule for adopting it was fixed in advance, it failed, and the app keeps the first model.
+[Plan and full results](docs/retraining.md).
+
 ### French and Arabic
 
 They were added later, each with its own data, model and threshold:
@@ -79,7 +93,8 @@ The SVM beat logistic regression by only 2 validation messages. The
 - **Old data.** The English model catches only about 55% of newer spam and flags many genuine
   service messages, as shown above.
 - **Source and class are mixed up.** Ham and spam come from different places, so part of
-  what the models learn is style. The French and Arabic scores are probably too high as well.
+  what the models learn is style, as the chart above shows. The French score has the same problem,
+  so it is probably too high.
 - **Genuine notices.** The French model marked 8 of 10 invented bank, delivery and code
   notices as spam.
 - **Disguised words.** `F.R.E.E` in every word cut spam caught from 60 to 27 of 67. The app now
@@ -116,6 +131,7 @@ data and reproduce every number.
 
 - [Details](docs/details.md): method, all results, errors, evasion, the app, limitations
 - [Model card](MODEL_CARD.md) and [data sources](DATA.md)
+- [Test on newer messages](docs/new_data_test.md) and [retraining on them](docs/retraining.md)
 - [Collecting messages](docs/collecting_messages.md): how to build an Algerian test set
 
 ```

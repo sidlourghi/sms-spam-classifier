@@ -216,3 +216,4 @@ removed, 6 of the 35 were marked. In the training data, such numbers were mostly
 - The app now says this under every English result.
 - The model was not changed. Doing better needs training on recent spam **and** recent genuine notices, and
   then new messages for the test: these have been used.
+- Retraining on these messages was tried afterwards. [It did not work](retraining.md).

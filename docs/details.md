@@ -13,6 +13,7 @@ limits. The [model card](../MODEL_CARD.md) is a one-page summary of the models.
 - [The app](#the-app)
 - [Limitations](#limitations)
 - [Test on newer messages](new_data_test.md)
+- [Retraining on newer messages](retraining.md)
 - [Rebuild everything](#rebuild-everything)
 
 ## Results (English)
@@ -435,6 +436,7 @@ python -m smsspam.unsure          # how close to the threshold counts as unsure
 python -m smsspam.calibrate       # chance of spam, English
 python -m smsspam.rejoin_check    # effect of rejoining split words
 python -m smsspam.external        # test on newer messages
+python -m smsspam.retrain         # retraining experiment; changes no model
 ```
 
 Rerunning `evaluate` repeats the same frozen evaluation; do not use it to make choices. The

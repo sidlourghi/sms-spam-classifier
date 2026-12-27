@@ -1,0 +1,354 @@
+{
+  "messages": {
+    "training": {
+      "exais_people": 811,
+      "gateway": 319,
+      "exais_services": 302,
+      "inbox_spam": 240,
+      "authors_services": 112,
+      "inbox_gov": 9
+    },
+    "validation": {
+      "exais_people": 144,
+      "gateway": 56,
+      "exais_services": 53,
+      "inbox_spam": 42,
+      "authors_services": 20,
+      "inbox_gov": 2
+    }
+  },
+  "held_out_origins": {
+    "current": {
+      "authors_services": {
+        "messages": 132,
+        "flagged": 109,
+        "share": 0.8257575757575758,
+        "ci95": [
+          0.7520947741728428,
+          0.8809955310061304
+        ]
+      },
+      "exais_people": {
+        "messages": 955,
+        "flagged": 39,
+        "share": 0.040837696335078534,
+        "ci95": [
+          0.030015623771073023,
+          0.055339037520218466
+        ]
+      },
+      "exais_services": {
+        "messages": 355,
+        "flagged": 138,
+        "share": 0.38873239436619716,
+        "ci95": [
+          0.3394729196487675,
+          0.44037423296675987
+        ]
+      },
+      "gateway": {
+        "messages": 375,
+        "flagged": 214,
+        "share": 0.5706666666666667,
+        "ci95": [
+          0.5201005946857042,
+          0.619799564114174
+        ]
+      },
+      "inbox_gov": {
+        "messages": 11,
+        "flagged": 4,
+        "share": 0.36363636363636365,
+        "ci95": [
+          0.15166223614131383,
+          0.6462032231083628
+        ]
+      },
+      "inbox_spam": {
+        "messages": 282,
+        "flagged": 155,
+        "share": 0.549645390070922,
+        "ci95": [
+          0.49129608220685866,
+          0.6066602684432916
+        ]
+      }
+    },
+    "newer": {
+      "authors_services": {
+        "messages": 132,
+        "flagged": 124,
+        "share": 0.9393939393939394,
+        "ci95": [
+          0.8849622730212207,
+          0.9689734874527433
+        ]
+      },
+      "exais_people": {
+        "messages": 955,
+        "flagged": 50,
+        "share": 0.05235602094240838,
+        "ci95": [
+          0.03993688522917757,
+          0.06836212891455587
+        ]
+      },
+      "exais_services": {
+        "messages": 355,
+        "flagged": 135,
+        "share": 0.38028169014084506,
+        "ci95": [
+          0.33131799067054607,
+          0.4318086925233758
+        ]
+      },
+      "gateway": {
+        "messages": 375,
+        "flagged": 84,
+        "share": 0.224,
+        "ci95": [
+          0.18472172887311403,
+          0.2688757641160403
+        ]
+      },
+      "inbox_gov": {
+        "messages": 11,
+        "flagged": 4,
+        "share": 0.36363636363636365,
+        "ci95": [
+          0.15166223614131383,
+          0.6462032231083628
+        ]
+      },
+      "inbox_spam": {
+        "messages": 282,
+        "flagged": 118,
+        "share": 0.41843971631205673,
+        "ci95": [
+          0.36233705257151994,
+          0.47673465707466167
+        ]
+      }
+    },
+    "newer_digits": {
+      "authors_services": {
+        "messages": 132,
+        "flagged": 102,
+        "share": 0.7727272727272727,
+        "ci95": [
+          0.6941201566285526,
+          0.8359089360794247
+        ]
+      },
+      "exais_people": {
+        "messages": 955,
+        "flagged": 73,
+        "share": 0.07643979057591622,
+        "ci95": [
+          0.06123336089592292,
+          0.0950402092120073
+        ]
+      },
+      "exais_services": {
+        "messages": 355,
+        "flagged": 147,
+        "share": 0.4140845070422535,
+        "ci95": [
+          0.36403161125726313,
+          0.4659769496230808
+        ]
+      },
+      "gateway": {
+        "messages": 375,
+        "flagged": 73,
+        "share": 0.19466666666666665,
+        "ci95": [
+          0.15777148410171526,
+          0.23775424485730084
+        ]
+      },
+      "inbox_gov": {
+        "messages": 11,
+        "flagged": 2,
+        "share": 0.18181818181818182,
+        "ci95": [
+          0.05136660067100063,
+          0.4769861375782448
+        ]
+      },
+      "inbox_spam": {
+        "messages": 282,
+        "flagged": 137,
+        "share": 0.4858156028368794,
+        "ci95": [
+          0.4280645825812095,
+          0.5439478886616047
+        ]
+      }
+    }
+  },
+  "separation": {
+    "current": -0.04708895669309221,
+    "newer": -0.33861795661136385,
+    "newer_digits": -0.25316475513299014
+  },
+  "final_models": {
+    "newer": {
+      "old_validation": {
+        "precision": 1.0,
+        "recall": 0.7352941176470589,
+        "f1": 0.847457627118644,
+        "pr_auc": 0.9483574833762419,
+        "false_positive_rate": 0.0,
+        "tp": 50,
+        "fp": 0,
+        "fn": 18,
+        "tn": 665,
+        "threshold": 0.24843322087091002
+      },
+      "inbox_ads": {
+        "messages": 547,
+        "flagged": 100,
+        "share": 0.18281535648994515,
+        "ci95": [
+          0.15267352337952383,
+          0.2173813163420948
+        ]
+      }
+    },
+    "newer_digits": {
+      "old_validation": {
+        "precision": 1.0,
+        "recall": 0.6470588235294118,
+        "f1": 0.7857142857142857,
+        "pr_auc": 0.9588561525945526,
+        "false_positive_rate": 0.0,
+        "tp": 44,
+        "fp": 0,
+        "fn": 24,
+        "tn": 665,
+        "threshold": 0.44286760052466734
+      },
+      "inbox_ads": {
+        "messages": 547,
+        "flagged": 69,
+        "share": 0.12614259597806216,
+        "ci95": [
+          0.10090115224510342,
+          0.15659864442965749
+        ]
+      }
+    }
+  },
+  "checks": {
+    "newer": {
+      "more_spam_caught_on_both": false,
+      "fewer_service_false_alarms": false,
+      "personal_messages_safe": false,
+      "old_validation_kept": false
+    },
+    "newer_digits": {
+      "more_spam_caught_on_both": false,
+      "fewer_service_false_alarms": false,
+      "personal_messages_safe": false,
+      "old_validation_kept": false
+    }
+  },
+  "adopted": null,
+  "second_look": {
+    "ordinary_split": {
+      "authors_services": {
+        "messages": 132,
+        "flagged": 2,
+        "share": 0.015151515151515152,
+        "ci95": [
+          0.00416488690145933,
+          0.05356117050658061
+        ]
+      },
+      "exais_people": {
+        "messages": 955,
+        "flagged": 5,
+        "share": 0.005235602094240838,
+        "ci95": [
+          0.002238314769432626,
+          0.01219743770522012
+        ]
+      },
+      "exais_services": {
+        "messages": 355,
+        "flagged": 8,
+        "share": 0.022535211267605635,
+        "ci95": [
+          0.011462082919454653,
+          0.04383139475983337
+        ]
+      },
+      "gateway": {
+        "messages": 375,
+        "flagged": 328,
+        "share": 0.8746666666666667,
+        "ci95": [
+          0.8373103896701325,
+          0.9044244145329964
+        ]
+      },
+      "inbox_gov": {
+        "messages": 11,
+        "flagged": 2,
+        "share": 0.18181818181818182,
+        "ci95": [
+          0.05136660067100063,
+          0.4769861375782448
+        ]
+      },
+      "inbox_spam": {
+        "messages": 282,
+        "flagged": 243,
+        "share": 0.8617021276595744,
+        "ci95": [
+          0.8165265992545321,
+          0.8971553840537057
+        ]
+      }
+    },
+    "auc_of_unseen_pairs": [
+      {
+        "spam": "inbox",
+        "ham": "exais_people",
+        "current": 0.9407857116334336,
+        "newer": 0.9590991793843526
+      },
+      {
+        "spam": "inbox",
+        "ham": "exais_services",
+        "current": 0.6170911996803516,
+        "newer": 0.7455698731395465
+      },
+      {
+        "spam": "inbox",
+        "ham": "authors_services",
+        "current": 0.26662905652267355,
+        "newer": 0.13837846550612506
+      },
+      {
+        "spam": "gateway",
+        "ham": "exais_people",
+        "current": 0.9490736474694591,
+        "newer": 0.9437877835951134
+      },
+      {
+        "spam": "gateway",
+        "ham": "exais_services",
+        "current": 0.6372206572769953,
+        "newer": 0.6541295774647888
+      },
+      {
+        "spam": "gateway",
+        "ham": "authors_services",
+        "current": 0.26402020202020204,
+        "newer": 0.4712929292929293
+      }
+    ]
+  }
+}

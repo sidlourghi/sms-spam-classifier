@@ -4,14 +4,20 @@ Usage: python -m smsspam.retrain   (after smsspam.download)
 
 The plan and the rule for adopting a new model are in docs/retraining.md. They were
 written before the first of these models was trained. The old test set is not read.
+second_look() was added after the result, to explain it. It takes no part in the choice.
 """
 
 import json
+from collections.abc import Iterator
+from itertools import product
 
 import numpy as np
 import pandas as pd
+from sklearn.metrics import roc_auc_score
+from sklearn.model_selection import StratifiedKFold
 
 from smsspam import config
+from smsspam.charts import plot_seen_and_unseen
 from smsspam.check_file import share_flagged
 from smsspam.features import digits_as_zero, model_texts
 from smsspam.languages import TextCleaner
@@ -25,6 +31,8 @@ from smsspam.rejoin import rejoin
 CLEANERS: dict[str, TextCleaner] = {"newer": model_texts, "newer_digits": digits_as_zero}
 SPAM_SOURCES = ("inbox_spam", "gateway")
 SERVICE_SOURCES = ("exais_services", "authors_services")
+SPAM_ORIGINS, HAM_ORIGINS = ("inbox", "gateway"), ("exais", "authors")
+RANDOM_PARTS = 4  # as many as there are origins
 MAX_PERSONAL_FALSE_ALARMS = 0.05
 MIN_OLD_SPAM_CAUGHT = 60
 CLEARLY_BETTER = 0.02
@@ -75,12 +83,24 @@ def held_out(
 ) -> dict[str, dict]:
     """Score every origin with a model trained and tuned without it."""
     results: dict[str, dict] = {}
-    for name in sorted(set(extra_train["origin"])):
-        others = [part[part["origin"] != name] for part in (extra_train, extra_val)]
-        model = fit(train, val, *others, clean)
-        left_out = pd.concat([p[p["origin"] == name] for p in (extra_train, extra_val)])
+    for left_out, model in _without_each("origin", train, val, extra_train, extra_val, clean):
         results |= by_source(model, left_out)
     return results
+
+
+def _without_each(
+    column: str,
+    train: Messages,
+    val: Messages,
+    extra_train: pd.DataFrame,
+    extra_val: pd.DataFrame,
+    clean: TextCleaner,
+) -> Iterator[tuple[pd.DataFrame, dict]]:
+    """Leave out each value of the column in turn: its messages, and a model without them."""
+    for value in sorted(set(extra_train[column])):
+        others_train, others_val = (p[p[column] != value] for p in (extra_train, extra_val))
+        left_out = pd.concat([p[p[column] == value] for p in (extra_train, extra_val)])
+        yield left_out, fit(train, val, others_train, others_val, clean)
 
 
 def adoption_checks(new: Shares, current: Shares, old_validation: dict) -> dict[str, bool]:
@@ -109,6 +129,74 @@ def choose_variant(shares: dict[str, Shares], checks: dict[str, dict[str, bool]]
         return passed[0] if passed else None
     gain = separation(shares["newer_digits"]) - separation(shares["newer"])
     return "newer_digits" if gain > CLEARLY_BETTER else "newer"
+
+
+def with_random_parts(data: pd.DataFrame) -> pd.DataFrame:
+    """Add a column of random parts, each with its share of every source."""
+    folds = StratifiedKFold(RANDOM_PARTS, shuffle=True, random_state=config.SEED)
+    parts = np.empty(len(data), dtype=int)
+    for number, (_, inside) in enumerate(folds.split(data, data["source"])):
+        parts[inside] = number
+    return data.assign(random_part=parts)
+
+
+def ordinary_split(
+    train: Messages, val: Messages, extra_train: pd.DataFrame, extra_val: pd.DataFrame
+) -> dict[str, dict]:
+    """Like held_out, but leaving out random messages: their sources were seen in training."""
+    parts_train, parts_val = with_random_parts(extra_train), with_random_parts(extra_val)
+    clean = CLEANERS["newer"]
+    rounds = _without_each("random_part", train, val, parts_train, parts_val, clean)
+    scored = [
+        left_out.assign(flag=flagged(model, left_out["text"].tolist()))
+        for left_out, model in rounds
+    ]
+    return {
+        str(source): share_flagged(part["flag"].to_numpy())
+        for source, part in pd.concat(scored).groupby("source")
+    }
+
+
+def _auc(model: dict, spam: pd.DataFrame, ham: pd.DataFrame) -> float:
+    texts = [rejoin(text) for text in [*spam["text"], *ham["text"]]]
+    labels = [1] * len(spam) + [0] * len(ham)
+    return float(roc_auc_score(labels, spam_scores(model["pipeline"], texts)))
+
+
+def unseen_pairs(
+    train: Messages,
+    val: Messages,
+    extra_train: pd.DataFrame,
+    extra_val: pd.DataFrame,
+    current: dict,
+) -> list[dict]:
+    """ROC AUC between a spam and a ham origin, both unseen. It does not depend on a threshold."""
+    everything = pd.concat([extra_train, extra_val])
+    pairs = []
+    for spam_origin, ham_origin in product(SPAM_ORIGINS, HAM_ORIGINS):
+        both = [spam_origin, ham_origin]
+        others_train, others_val = (
+            part[~part["origin"].isin(both)] for part in (extra_train, extra_val)
+        )
+        model = fit(train, val, others_train, others_val, CLEANERS["newer"])
+        spam = everything[(everything["origin"] == spam_origin) & (everything["label"] == "spam")]
+        for source, ham in everything[everything["origin"] == ham_origin].groupby("source"):
+            aucs = {"current": _auc(current, spam, ham), "newer": _auc(model, spam, ham)}
+            pairs.append({"spam": spam_origin, "ham": str(source), **aucs})
+    return pairs
+
+
+def second_look(
+    train: Messages,
+    val: Messages,
+    extra_train: pd.DataFrame,
+    extra_val: pd.DataFrame,
+    current: dict,
+) -> dict:
+    return {
+        "ordinary_split": ordinary_split(train, val, extra_train, extra_val),
+        "auc_of_unseen_pairs": unseen_pairs(train, val, extra_train, extra_val, current),
+    }
 
 
 def _shares(results: dict[str, dict]) -> Shares:
@@ -146,6 +234,7 @@ def compare(old: dict[str, Messages], newer: pd.DataFrame, current: dict) -> tup
         "final_models": final,
         "checks": checks,
         "adopted": choose_variant(shares, checks),
+        "second_look": second_look(old["train"], old["val"], extra_train, extra_val, current),
     }
     return report, models
 
@@ -157,6 +246,7 @@ def main() -> None:
     }
     report, _ = compare(old, load_newer(), load_model(config.MODEL_PATH))
     write_json(report, config.REPORTS_DIR / "retraining_results.json")
+    plot_seen_and_unseen(report, config.REPORTS_DIR / "figures" / "seen_and_unseen.png")
     print(json.dumps(report, indent=2))
 
 

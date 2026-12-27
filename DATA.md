@@ -118,10 +118,11 @@ The same three passes, on the cleaned text that the model sees, with a threshold
 **0.65**. In sampled spam pairs from 0.65 to 0.75, most were one template reworded;
 below 0.65 many were different messages.
 
-## Newer English messages, for testing only
+## Newer English messages
 
-These were never used for training or for any choice. How they were prepared, and what was found in
-them, is in [the test on newer messages](docs/new_data_test.md).
+The models in the app never learnt from these. They were used for
+[the test on newer messages](docs/new_data_test.md), which describes them, and then for
+[a retraining experiment](docs/retraining.md) whose models were not adopted.
 
 **Spam and marketing SMS**, by Scott Lee Chua. Page:
 https://github.com/scottleechua/data/tree/main/spam-and-marketing-sms (version of 20 August 2026).

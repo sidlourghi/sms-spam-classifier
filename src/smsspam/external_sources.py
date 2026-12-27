@@ -1,4 +1,4 @@
-"""Read the two collections used only for the test on newer messages (docs/new_data_test.md)."""
+"""Read the two collections of newer messages (docs/new_data_test.md, docs/retraining.md)."""
 
 import csv
 import re

@@ -4,7 +4,15 @@ import pytest
 
 from smsspam.features import digits_as_zero
 from smsspam.load import Messages
-from smsspam.retrain import CLEANERS, adoption_checks, choose_variant, fit, held_out
+from smsspam.retrain import (
+    CLEANERS,
+    adoption_checks,
+    choose_variant,
+    fit,
+    held_out,
+    unseen_pairs,
+    with_random_parts,
+)
 
 SPAM = ["win a free prize now", "claim your prize today", "free entry, claim now"]
 HAM = ["see you at lunch today", "are you home now", "call me when you are home"]
@@ -52,6 +60,25 @@ def test_a_held_out_origin_is_scored_by_a_model_that_never_saw_it(monkeypatch):
     assert result["gateway"]["messages"] == 8
     assert [len(origins) for origins in seen.values()] == [2, 2, 2]
     assert "exais" not in seen[0]
+
+
+def test_random_parts_give_every_source_to_every_part():
+    data = pd.DataFrame({"source": ["gateway"] * 40 + ["exais_people"] * 20})
+    parts = with_random_parts(data)
+    assert parts.groupby("source")["random_part"].value_counts().tolist() == [5] * 4 + [10] * 4
+
+
+def test_unseen_pairs_measure_separation_between_two_origins_left_out(artifact):
+    rows = [
+        ["your parcel fee is due", "spam", "gateway", "gateway"],
+        ["your account is locked", "spam", "inbox_spam", "inbox"],
+        ["your balance is low", "ham", "exais_services", "exais"],
+        ["your order is ready", "ham", "authors_services", "authors"],
+    ] * 4
+    data = pd.DataFrame(rows, columns=["text", "label", "source", "origin"])
+    pairs = unseen_pairs(old_messages(), old_messages(), data, data, artifact)
+    assert len(pairs) == 4
+    assert all(0 <= pair[name] <= 1 for pair in pairs for name in ("current", "newer"))
 
 
 def test_all_rules_pass_for_a_clear_improvement():

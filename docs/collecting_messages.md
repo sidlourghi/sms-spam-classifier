@@ -43,6 +43,11 @@ A text you can send, in French or Arabic:
 - Take all messages of a period, not only the interesting ones. A set of difficult messages does
   not represent a real inbox.
 - Take them from several people, operators and months.
+- Take spam **and** genuine messages **from the same phones**. If all spam comes from one place and all
+  genuine messages from another, a model can score well just by recognising the place. This happened in
+  this project: [spam caught fell from 86% to 42%](retraining.md) on a source that was not in training.
+- If you may train a model on them later, note which phone each message came from in a third column,
+  `phone` (1, 2, 3...). Then a whole phone can be left out for the test.
 - Keep each message once, even if it was received many times.
 - Keep the spelling, the mix of languages and the script exactly as they are.
 

@@ -51,6 +51,9 @@ The finished model, on messages from other collections ([plan and results](docs/
 The chance of spam is too high on such messages: in one collection, only 33% of the messages given 90%
 or more were spam.
 
+Retraining on these messages was tried and [not adopted](docs/retraining.md): on sources left out of its
+training, the retrained model caught less spam (42% and 22%) than this one (55% and 57%).
+
 ## Choice of model
 
 Overrides a pre-set simplicity rule that picked Naive Bayes; see the

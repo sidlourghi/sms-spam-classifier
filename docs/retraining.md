@@ -1,6 +1,11 @@
 # Retraining on newer messages
 
-The plan below was written and committed **before** any model was trained on these messages.
+**Result: not adopted.** With an ordinary random split, the retrained model looks excellent: it catches
+86% and 87% of newer spam. On sources that it did not see in training, it catches 42% and 22%, less than
+the current model. It had learnt to recognise the sources. See [Results](#results).
+
+The plan was written and committed **before** any model was trained on these messages. The Git history
+shows this order.
 
 ## Question
 
@@ -75,3 +80,85 @@ the model finished:
 - It is scored once on the old test set. That set was already used once, for `current`, so this second use is
   stated wherever the result appears.
 - A final test needs messages that no model has seen.
+
+## Results
+
+After preparation there are 2,110 messages: 657 spam and 1,453 ham. Share marked as spam, each time by
+a model that never saw that origin:
+
+| Origin left out | `current` | `newer` | `newer_digits` |
+|---|---|---|---|
+| **Spam:** inbox (282) | **55%** | 42% | 49% |
+| **Spam:** gateways (375) | **57%** | 22% | 19% |
+| **Ham:** people, Nigeria (955) | **4%** | 5% | 8% |
+| **Ham:** services, Nigeria (355) | 39% | **38%** | 41% |
+| **Ham:** services, Lithuania (132) | 83% | 94% | **77%** |
+
+The 11 government announcements of the inbox are too few to conclude anything (4, 4 and 2 marked).
+
+| Rule | `newer` | `newer_digits` |
+|---|---|---|
+| 1. More spam caught on both spam origins | no | no |
+| 2. Fewer service messages wrongly marked | no | no |
+| 3. At most 5% of personal messages wrongly marked | no (5.2%) | no (7.6%) |
+| 4. At least 60 of 68 old validation spam caught | no (50) | no (44) |
+
+Both variants fail every rule, so **the app keeps the current model**. The retrained models were not
+scored on the old test set, because there was nothing left to confirm.
+
+### What an ordinary split would have said
+
+This part was **not planned**. It was added after the result, to explain it, and changes nothing. The same
+messages were divided into four *random* parts instead of four origins. Everything else is the same.
+
+![Share of messages marked as spam by the current model, and by the retrained one when a source was and was not in its training data](../reports/figures/seen_and_unseen.png)
+
+| Messages | Source seen in training | Source not seen |
+|---|---|---|
+| Spam: inbox | 86% | 42% |
+| Spam: gateways | 87% | 22% |
+| Ham: people, Nigeria | 0.5% | 5% |
+| Ham: services, Nigeria | 2% | 38% |
+| Ham: services, Lithuania | 2% | 94% |
+
+Only the way of splitting differs. The first column is what most projects would report. It describes a model
+that recognises where a message comes from, which is useless for messages from anywhere else.
+
+### Is it only the threshold?
+
+Partly. The new threshold is stricter, so less spam is caught. The AUC does not depend on a threshold: it
+is the chance that a random spam message scores higher than a random genuine one (0.5 is guessing). Here
+both the spam and the ham come from origins that `newer` did not see:
+
+| Spam | Ham | `current` | `newer` |
+|---|---|---|---|
+| inbox | people, Nigeria | 0.94 | 0.96 |
+| inbox | services, Nigeria | 0.62 | 0.75 |
+| inbox | services, Lithuania | 0.27 | 0.14 |
+| gateways | people, Nigeria | 0.95 | 0.94 |
+| gateways | services, Nigeria | 0.64 | 0.65 |
+| gateways | services, Lithuania | 0.26 | 0.47 |
+
+There is a real gain in one case, a loss in another, and separating spam from service messages stays poor.
+Another threshold would not fix that.
+
+### Likely reasons
+
+These are explanations that fit the data. They were not tested one by one.
+
+- **Each new source holds one class.** Whatever is typical of the source looks typical of the class.
+- **Links.** Every Lithuanian genuine message has one, and so do 75% of the gateway scams. Without the
+  Lithuanian messages in training, a link means spam.
+- **The sources define spam differently.** Adverts of operators are labelled ham in the Nigerian set, and
+  spam in the old data.
+
+## What follows from it
+
+- More data is not enough. The model needs **spam and genuine messages from the same phones**, and several
+  such phones, so that one can always be left out for the test.
+- The [guide for collecting messages](collecting_messages.md) now asks for this.
+- The French ham and spam come from different sources too, so the French score is a "source seen" score. It
+  is probably too high.
+
+All figures are in [`retraining_results.json`](../reports/retraining_results.json). Rebuild them with
+`python -m smsspam.retrain`.

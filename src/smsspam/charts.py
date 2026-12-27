@@ -14,8 +14,14 @@ from sklearn.metrics import precision_recall_curve
 from smsspam.config import MIN_PRECISION
 
 BLUE, ORANGE, AQUA = "#257de0", "#f47230", "#00b894"
-INK, GREY = "#191919", "#666666"
+INK, GREY, LIGHT_GREY = "#191919", "#666666", "#b3b3b3"
 WORDS_SHOWN = 10
+SPAM_NAMES = {"inbox_spam": "one inbox", "gateway": "SMS gateways"}
+HAM_NAMES = {
+    "exais_people": "people,\nNigeria",
+    "exais_services": "services,\nNigeria",
+    "authors_services": "services,\nLithuania",
+}
 
 
 def _save(figure: Figure, path: Path) -> None:
@@ -91,3 +97,37 @@ def plot_top_words(words: dict[str, list[dict]], path: Path) -> None:
         axis.spines[["top", "right"]].set_visible(False)
         axis.margins(x=0.15)
     _save(figure, path)
+
+
+def plot_seen_and_unseen(report: dict, path: Path) -> None:
+    """Share marked as spam when a source was, and was not, in the training data."""
+    series = (
+        ("current model", report["held_out_origins"]["current"], LIGHT_GREY),
+        ("retrained, source seen in training", report["second_look"]["ordinary_split"], AQUA),
+        ("retrained, source not seen", report["held_out_origins"]["newer"], BLUE),
+    )
+    panels = (
+        ("Spam caught (higher is better)", SPAM_NAMES),
+        ("Genuine messages marked as spam (lower is better)", HAM_NAMES),
+    )
+    figure, axes = plt.subplots(
+        1, 2, figsize=(9, 4.2), sharey=True, width_ratios=[len(names) for _, names in panels]
+    )
+    for axis, (title, names) in zip(axes, panels, strict=True):
+        positions = np.arange(len(names))
+        for number, (label, results, colour) in enumerate(series):
+            values = [100 * results[source]["share"] for source in names]
+            bars = axis.bar(
+                positions + 0.28 * (number - 1), values, width=0.26, color=colour, label=label
+            )
+            axis.bar_label(bars, fmt="{:.0f}%", padding=2, color=INK)
+        axis.set_xticks(positions, names.values())
+        axis.set_title(title, loc="left", fontsize=11)
+        axis.spines[["top", "right"]].set_visible(False)
+    axes[0].set(ylabel="marked as spam (%)", ylim=(0, 105))
+    handles, labels = axes[0].get_legend_handles_labels()
+    figure.legend(handles, labels, frameon=False, ncols=3, loc="lower center")
+    figure.tight_layout(rect=(0, 0.07, 1, 1))
+    path.parent.mkdir(parents=True, exist_ok=True)
+    figure.savefig(path, dpi=150)
+    plt.close(figure)
