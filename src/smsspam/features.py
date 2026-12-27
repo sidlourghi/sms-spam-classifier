@@ -39,3 +39,8 @@ SIMPLE_FEATURES: dict[str, Callable[[str], float]] = {
 
 def simple_feature_matrix(texts: Iterable[str], names: tuple[str, ...]) -> np.ndarray:
     return np.array([[SIMPLE_FEATURES[name](text) for name in names] for text in texts])
+
+
+def digits_as_zero(texts: Iterable[str]) -> list[str]:
+    """Like model_texts, but keeps only where the digits are, not which digits."""
+    return [re.sub(r"\d", "0", text) for text in model_texts(texts)]
