@@ -2,7 +2,7 @@
 
 **Result: not adopted.** With an ordinary random split, the retrained model looks excellent: it catches
 86% and 87% of newer spam. On sources that it did not see in training, it catches 42% and 22%, less than
-the current model. It had learnt to recognise the sources. See [Results](#results).
+the current model. Much of what it learnt was specific to those sources. See [Results](#results).
 
 The plan was written and committed **before** any model was trained on these messages. The Git history
 shows this order.
@@ -94,7 +94,8 @@ a model that never saw that origin:
 | **Ham:** services, Nigeria (355) | 39% | **38%** | 41% |
 | **Ham:** services, Lithuania (132) | 83% | 94% | **77%** |
 
-The 11 government announcements of the inbox are too few to conclude anything (4, 4 and 2 marked).
+The counts for `current` differ slightly from the [last test](new_data_test.md#results), because messages
+with marks left by their source were dropped. The 11 government announcements of the inbox are too few to conclude anything (4, 4 and 2 marked).
 
 | Rule | `newer` | `newer_digits` |
 |---|---|---|
@@ -109,7 +110,8 @@ scored on the old test set, because there was nothing left to confirm.
 ### What an ordinary split would have said
 
 This part was **not planned**. It was added after the result, to explain it, and changes nothing. The same
-messages were divided into four *random* parts instead of four origins. Everything else is the same.
+messages were divided into four *random* parts instead of four origins, with the same recipe and the same
+way of choosing the threshold.
 
 ![Share of messages marked as spam by the current model, and by the retrained one when a source was and was not in its training data](../reports/figures/seen_and_unseen.png)
 
@@ -121,8 +123,11 @@ messages were divided into four *random* parts instead of four origins. Everythi
 | Ham: services, Nigeria | 2% | 38% |
 | Ham: services, Lithuania | 2% | 94% |
 
-Only the way of splitting differs. The first column is what most projects would report. It describes a model
-that recognises where a message comes from, which is useless for messages from anywhere else.
+The first column is what a random split would report. It holds only for more messages from the same
+sources. The two columns differ in one more way: leaving out an origin also leaves less to learn from. For
+example, without the gateways 282 of the 657 newer spam messages remain, while a random part removes only a
+quarter of each source. So the gap has two causes, a source never seen and less spam or ham, and this
+experiment does not separate them.
 
 ### Is it only the threshold?
 
@@ -139,8 +144,8 @@ both the spam and the ham come from origins that `newer` did not see:
 | gateways | services, Nigeria | 0.64 | 0.65 |
 | gateways | services, Lithuania | 0.26 | 0.47 |
 
-There is a real gain in one case, a loss in another, and separating spam from service messages stays poor.
-Another threshold would not fix that.
+Two pairs improve clearly, one gets clearly worse and three hardly change. Separating spam from service
+messages stays poor, and another threshold would not fix that.
 
 ### Likely reasons
 

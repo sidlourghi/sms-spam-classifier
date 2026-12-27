@@ -52,7 +52,8 @@ The chance of spam is too high on such messages: in one collection, only 33% of 
 or more were spam.
 
 Retraining on these messages was tried and [not adopted](docs/retraining.md): on sources left out of its
-training, the retrained model caught less spam (42% and 22%) than this one (55% and 57%).
+training, the retrained model caught less spam (42% and 22%) than this one (55% and 57% of the same
+messages, which are slightly fewer than in the table).
 
 ## Choice of model
 

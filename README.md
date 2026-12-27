@@ -54,16 +54,18 @@ bank notice look like spam to it.
 
 ### Does retraining on newer messages fix it?
 
-**No, and an ordinary test would have hidden it.** I added 2,110 newer messages to the training data and
-measured the result in two ways:
+**No, and a random split would have hidden it.** I prepared 2,110 newer messages for training and
+validation, and measured the result in two ways:
 
 ![Share of messages marked as spam by the current model, and by the retrained one when a source was and was not in its training data](reports/figures/seen_and_unseen.png)
 
 - With a random split (green), the retrained model looks excellent: 86% and 87% of newer spam caught.
 - On sources left out of its training (blue), it catches 42% and 22%, **less than before**.
 
-Each newer source holds only spam or only genuine messages, so the model learnt to recognise the source.
-The rule for adopting it was fixed in advance, it failed, and the app keeps the first model.
+Much of what the model learnt was specific to its sources. The likely reason: almost every newer source
+holds only spam or only genuine messages, so recognising the source is enough. The rule for adopting it was
+fixed in advance, it failed, and the app keeps the first model. The current model's figures differ slightly
+from the table above, because messages with marks left by their source were dropped.
 [Plan and full results](docs/retraining.md).
 
 ### French and Arabic
@@ -93,8 +95,8 @@ The SVM beat logistic regression by only 2 validation messages. The
 - **Old data.** The English model catches only about 55% of newer spam and flags many genuine
   service messages, as shown above.
 - **Source and class are mixed up.** Ham and spam come from different places, so part of
-  what the models learn is style, as the chart above shows. The French score has the same problem,
-  so it is probably too high.
+  what the models learn is style. The French score has the same problem, and the Arabic test data has
+  almost no genuine bank or delivery notices, so both scores are probably too high.
 - **Genuine notices.** The French model marked 8 of 10 invented bank, delivery and code
   notices as spam.
 - **Disguised words.** `F.R.E.E` in every word cut spam caught from 60 to 27 of 67. The app now
